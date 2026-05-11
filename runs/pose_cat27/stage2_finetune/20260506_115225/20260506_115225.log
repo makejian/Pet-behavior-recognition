@@ -1,0 +1,3709 @@
+2026/05/06 11:52:27 - mmengine - INFO - 
+------------------------------------------------------------
+System environment:
+    sys.platform: win32
+    Python: 3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]
+    CUDA available: True
+    MUSA available: False
+    numpy_random_seed: 21
+    GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+    CUDA_HOME: D:\python\cude
+    MSVC: 用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.42.34433 版
+    GCC: n/a
+    PyTorch: 2.1.2+cu121
+    PyTorch compiling details: PyTorch built with:
+  - C++ Version: 199711
+  - MSVC 192930151
+  - Intel(R) Math Kernel Library Version 2020.0.2 Product Build 20200624 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v3.1.1 (Git Hash 64f6bcbcbab628e96f33a62c3e975f8535a7bde4)
+  - OpenMP 2019
+  - LAPACK is enabled (usually provided by MKL)
+  - CPU capability usage: AVX2
+  - CUDA Runtime 12.1
+  - NVCC architecture flags: -gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_61,code=sm_61;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90
+  - CuDNN 8.8.1  (built against CUDA 12.0)
+  - Magma 2.5.4
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=12.1, CUDNN_VERSION=8.8.1, CXX_COMPILER=C:/actions-runner/_work/pytorch/pytorch/builder/windows/tmp_bin/sccache-cl.exe, CXX_FLAGS=/DWIN32 /D_WINDOWS /GR /EHsc /bigobj /FS -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOCUPTI -DLIBKINETO_NOROCTRACER -DUSE_FBGEMM -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE /utf-8 /wd4624 /wd4068 /wd4067 /wd4267 /wd4661 /wd4717 /wd4244 /wd4804 /wd4273, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, PERF_WITH_AVX512=1, TORCH_DISABLE_GPU_ASSERTS=OFF, TORCH_VERSION=2.1.2, USE_CUDA=ON, USE_CUDNN=ON, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=OFF, USE_NNPACK=OFF, USE_OPENMP=ON, USE_ROCM=OFF, 
+
+    TorchVision: 0.16.2+cu121
+    OpenCV: 4.10.0
+    MMEngine: 0.10.5
+
+Runtime environment:
+    cudnn_benchmark: False
+    mp_cfg: {'mp_start_method': 'fork', 'opencv_num_threads': 0}
+    dist_cfg: {'backend': 'nccl'}
+    seed: 21
+    Distributed launcher: none
+    Distributed training: False
+    GPU number: 1
+------------------------------------------------------------
+
+2026/05/06 11:52:30 - mmengine - INFO - Config:
+auto_scale_lr = dict(base_batch_size=512)
+backend_args = dict(backend='local')
+base_lr = 0.004
+codec = dict(
+    _scope_='mmpose',
+    input_size=(
+        256,
+        256,
+    ),
+    normalize=False,
+    sigma=(
+        5.66,
+        5.66,
+    ),
+    simcc_split_ratio=2.0,
+    type='SimCCLabel',
+    use_dark=False)
+custom_hooks = []
+custom_imports = dict(
+    allow_failed_imports=False, imports=[
+        'mmpose',
+    ])
+data_mode = 'topdown'
+data_root = 'data/ap10k/'
+dataset_type = 'AP10KDataset'
+default_hooks = dict(
+    badcase=dict(
+        _scope_='mmpose',
+        badcase_thr=5,
+        enable=False,
+        metric_type='loss',
+        out_dir='badcase',
+        type='BadCaseAnalysisHook'),
+    checkpoint=dict(
+        _scope_='mmpose',
+        interval=10,
+        max_keep_ckpts=2,
+        rule='greater',
+        save_best='coco/AP',
+        type='CheckpointHook'),
+    logger=dict(_scope_='mmpose', interval=50, type='LoggerHook'),
+    param_scheduler=dict(_scope_='mmpose', type='ParamSchedulerHook'),
+    sampler_seed=dict(_scope_='mmpose', type='DistSamplerSeedHook'),
+    timer=dict(_scope_='mmpose', type='IterTimerHook'),
+    visualization=dict(
+        _scope_='mmpose', enable=False, type='PoseVisualizationHook'))
+default_scope = 'mmpose'
+env_cfg = dict(
+    cudnn_benchmark=False,
+    dist_cfg=dict(backend='nccl'),
+    mp_cfg=dict(mp_start_method='fork', opencv_num_threads=0))
+load_from = 'runs/pose_cat27/stage1_freeze/best_coco_AP_epoch_14.pth'
+log_level = 'INFO'
+log_processor = dict(
+    _scope_='mmpose',
+    by_epoch=True,
+    num_digits=6,
+    type='LogProcessor',
+    window_size=50)
+max_epochs = 100
+metainfo = dict(
+    dataset_name='cat_pose_27',
+    joint_weights=[
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+    ],
+    keypoint_info=dict({
+        0:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=0, name='nose', type=''),
+        1:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=1, name='upper_jaw', type=''),
+        10:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=10, name='left_earend', type=''),
+        11:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=11, name='back_base', type=''),
+        12:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=12, name='back_middle', type=''),
+        13:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=13, name='tail_base', type=''),
+        14:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=14, name='tail_end', type=''),
+        15:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=15, name='front_left_thai', type=''),
+        16:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=16, name='front_left_knee', type=''),
+        17:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=17, name='front_left_paw', type=''),
+        18:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=18, name='front_right_thai', type=''),
+        19:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=19, name='front_right_knee', type=''),
+        2:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=2, name='lower_jaw', type=''),
+        20:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=20, name='front_right_paw', type=''),
+        21:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=21, name='back_left_paw', type=''),
+        22:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=22, name='back_left_thai', type=''),
+        23:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=23, name='back_left_knee', type=''),
+        24:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=24, name='back_right_thai', type=''),
+        25:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=25, name='back_right_knee', type=''),
+        26:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=26, name='back_right_paw', type=''),
+        3:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=3, name='mouth_end_right', type=''),
+        4:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=4, name='mouth_end_left', type=''),
+        5:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=5, name='right_eye', type=''),
+        6:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=6, name='right_earbase', type=''),
+        7:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=7, name='right_earend', type=''),
+        8:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=8, name='left_eye', type=''),
+        9:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=9, name='left_earbase', type='')
+    }),
+    sigmas=[
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+    ],
+    skeleton_info=dict({
+        0:
+        dict(color=[
+            0,
+            255,
+            0,
+        ], id=0, link=(
+            'nose',
+            'upper_jaw',
+        )),
+        1:
+        dict(color=[
+            0,
+            255,
+            0,
+        ], id=1, link=(
+            'upper_jaw',
+            'lower_jaw',
+        )),
+        10:
+        dict(color=[
+            0,
+            255,
+            0,
+        ], id=10, link=(
+            'nose',
+            'back_base',
+        )),
+        11:
+        dict(color=[
+            0,
+            255,
+            0,
+        ], id=11, link=(
+            'back_base',
+            'back_middle',
+        )),
+        12:
+        dict(color=[
+            0,
+            255,
+            0,
+        ], id=12, link=(
+            'back_middle',
+            'tail_base',
+        )),
+        13:
+        dict(color=[
+            0,
+            255,
+            0,
+        ], id=13, link=(
+            'tail_base',
+            'tail_end',
+        )),
+        14:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ],
+            id=14,
+            link=(
+                'back_base',
+                'front_left_thai',
+            )),
+        15:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ],
+            id=15,
+            link=(
+                'front_left_thai',
+                'front_left_knee',
+            )),
+        16:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ],
+            id=16,
+            link=(
+                'front_left_knee',
+                'front_left_paw',
+            )),
+        17:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ],
+            id=17,
+            link=(
+                'back_base',
+                'front_right_thai',
+            )),
+        18:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ],
+            id=18,
+            link=(
+                'front_right_thai',
+                'front_right_knee',
+            )),
+        19:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ],
+            id=19,
+            link=(
+                'front_right_knee',
+                'front_right_paw',
+            )),
+        2:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ], id=2, link=(
+                'upper_jaw',
+                'mouth_end_right',
+            )),
+        20:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ],
+            id=20,
+            link=(
+                'back_middle',
+                'back_left_thai',
+            )),
+        21:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ],
+            id=21,
+            link=(
+                'back_left_thai',
+                'back_left_knee',
+            )),
+        22:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ],
+            id=22,
+            link=(
+                'back_left_knee',
+                'back_left_paw',
+            )),
+        23:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ],
+            id=23,
+            link=(
+                'back_middle',
+                'back_right_thai',
+            )),
+        24:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ],
+            id=24,
+            link=(
+                'back_right_thai',
+                'back_right_knee',
+            )),
+        25:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ],
+            id=25,
+            link=(
+                'back_right_knee',
+                'back_right_paw',
+            )),
+        3:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ], id=3, link=(
+                'upper_jaw',
+                'mouth_end_left',
+            )),
+        4:
+        dict(color=[
+            0,
+            255,
+            0,
+        ], id=4, link=(
+            'nose',
+            'right_eye',
+        )),
+        5:
+        dict(color=[
+            0,
+            255,
+            0,
+        ], id=5, link=(
+            'nose',
+            'left_eye',
+        )),
+        6:
+        dict(color=[
+            0,
+            255,
+            0,
+        ], id=6, link=(
+            'right_eye',
+            'right_earbase',
+        )),
+        7:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ],
+            id=7,
+            link=(
+                'right_earbase',
+                'right_earend',
+            )),
+        8:
+        dict(color=[
+            0,
+            255,
+            0,
+        ], id=8, link=(
+            'left_eye',
+            'left_earbase',
+        )),
+        9:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ], id=9, link=(
+                'left_earbase',
+                'left_earend',
+            ))
+    }))
+model = dict(
+    _scope_='mmpose',
+    backbone=dict(
+        _scope_='mmdet',
+        act_cfg=dict(type='SiLU'),
+        arch='P5',
+        channel_attention=True,
+        deepen_factor=0.67,
+        expand_ratio=0.5,
+        init_cfg=dict(
+            checkpoint=
+            'https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth',
+            prefix='backbone.',
+            type='Pretrained'),
+        norm_cfg=dict(type='SyncBN'),
+        out_indices=(4, ),
+        type='CSPNeXt',
+        widen_factor=0.75),
+    data_preprocessor=dict(
+        bgr_to_rgb=True,
+        mean=[
+            123.675,
+            116.28,
+            103.53,
+        ],
+        std=[
+            58.395,
+            57.12,
+            57.375,
+        ],
+        type='PoseDataPreprocessor'),
+    head=dict(
+        decoder=dict(
+            input_size=(
+                256,
+                256,
+            ),
+            normalize=False,
+            sigma=(
+                5.66,
+                5.66,
+            ),
+            simcc_split_ratio=2.0,
+            type='SimCCLabel',
+            use_dark=False),
+        final_layer_kernel_size=7,
+        gau_cfg=dict(
+            act_fn='SiLU',
+            drop_path=0.0,
+            dropout_rate=0.0,
+            expansion_factor=2,
+            hidden_dims=256,
+            pos_enc=False,
+            s=128,
+            use_rel_bias=False),
+        in_channels=768,
+        in_featuremap_size=(
+            8,
+            8,
+        ),
+        input_size=(
+            256,
+            256,
+        ),
+        loss=dict(
+            beta=10.0,
+            label_softmax=True,
+            type='KLDiscretLoss',
+            use_target_weight=True),
+        out_channels=27,
+        simcc_split_ratio=2.0,
+        type='RTMCCHead'),
+    test_cfg=dict(flip_test=False),
+    type='TopdownPoseEstimator')
+num_keypoints = 27
+optim_wrapper = dict(
+    _scope_='mmpose',
+    clip_grad=dict(max_norm=1.0, norm_type=2),
+    optimizer=dict(lr=0.0002, type='AdamW', weight_decay=0.0005),
+    paramwise_cfg=None,
+    type='OptimWrapper')
+param_scheduler = [
+    dict(begin=0, by_epoch=True, end=5, start_factor=1e-05, type='LinearLR'),
+    dict(
+        T_max=95,
+        begin=5,
+        by_epoch=True,
+        end=100,
+        eta_min=2.0000000000000003e-06,
+        type='CosineAnnealingLR'),
+]
+randomness = dict(seed=21)
+resume = False
+stage2_num_epochs = 30
+test_cfg = dict()
+test_dataloader = dict(
+    batch_size=4,
+    dataset=dict(
+        _scope_='mmpose',
+        ann_file='D:/maomi/guge/data/annotations/cat_keypoints_val.json',
+        data_mode='topdown',
+        data_prefix=dict(img='val/images/'),
+        data_root='data/splits',
+        metainfo=dict(
+            dataset_name='cat_pose_27',
+            joint_weights=[
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+            ],
+            keypoint_info=dict({
+                0:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=0, name='nose', type=''),
+                1:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=1, name='upper_jaw', type=''),
+                10:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=10, name='left_earend', type=''),
+                11:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=11, name='back_base', type=''),
+                12:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=12, name='back_middle', type=''),
+                13:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=13, name='tail_base', type=''),
+                14:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=14, name='tail_end', type=''),
+                15:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=15,
+                    name='front_left_thai',
+                    type=''),
+                16:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=16,
+                    name='front_left_knee',
+                    type=''),
+                17:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=17,
+                    name='front_left_paw',
+                    type=''),
+                18:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=18,
+                    name='front_right_thai',
+                    type=''),
+                19:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=19,
+                    name='front_right_knee',
+                    type=''),
+                2:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=2, name='lower_jaw', type=''),
+                20:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=20,
+                    name='front_right_paw',
+                    type=''),
+                21:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=21,
+                    name='back_left_paw',
+                    type=''),
+                22:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=22,
+                    name='back_left_thai',
+                    type=''),
+                23:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=23,
+                    name='back_left_knee',
+                    type=''),
+                24:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=24,
+                    name='back_right_thai',
+                    type=''),
+                25:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=25,
+                    name='back_right_knee',
+                    type=''),
+                26:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=26,
+                    name='back_right_paw',
+                    type=''),
+                3:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=3,
+                    name='mouth_end_right',
+                    type=''),
+                4:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=4,
+                    name='mouth_end_left',
+                    type=''),
+                5:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=5, name='right_eye', type=''),
+                6:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=6, name='right_earbase', type=''),
+                7:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=7, name='right_earend', type=''),
+                8:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=8, name='left_eye', type=''),
+                9:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=9, name='left_earbase', type='')
+            }),
+            sigmas=[
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+            ],
+            skeleton_info=dict({
+                0:
+                dict(color=[
+                    0,
+                    255,
+                    0,
+                ], id=0, link=(
+                    'nose',
+                    'upper_jaw',
+                )),
+                1:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=1,
+                    link=(
+                        'upper_jaw',
+                        'lower_jaw',
+                    )),
+                10:
+                dict(color=[
+                    0,
+                    255,
+                    0,
+                ], id=10, link=(
+                    'nose',
+                    'back_base',
+                )),
+                11:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=11,
+                    link=(
+                        'back_base',
+                        'back_middle',
+                    )),
+                12:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=12,
+                    link=(
+                        'back_middle',
+                        'tail_base',
+                    )),
+                13:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=13,
+                    link=(
+                        'tail_base',
+                        'tail_end',
+                    )),
+                14:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=14,
+                    link=(
+                        'back_base',
+                        'front_left_thai',
+                    )),
+                15:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=15,
+                    link=(
+                        'front_left_thai',
+                        'front_left_knee',
+                    )),
+                16:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=16,
+                    link=(
+                        'front_left_knee',
+                        'front_left_paw',
+                    )),
+                17:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=17,
+                    link=(
+                        'back_base',
+                        'front_right_thai',
+                    )),
+                18:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=18,
+                    link=(
+                        'front_right_thai',
+                        'front_right_knee',
+                    )),
+                19:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=19,
+                    link=(
+                        'front_right_knee',
+                        'front_right_paw',
+                    )),
+                2:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=2,
+                    link=(
+                        'upper_jaw',
+                        'mouth_end_right',
+                    )),
+                20:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=20,
+                    link=(
+                        'back_middle',
+                        'back_left_thai',
+                    )),
+                21:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=21,
+                    link=(
+                        'back_left_thai',
+                        'back_left_knee',
+                    )),
+                22:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=22,
+                    link=(
+                        'back_left_knee',
+                        'back_left_paw',
+                    )),
+                23:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=23,
+                    link=(
+                        'back_middle',
+                        'back_right_thai',
+                    )),
+                24:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=24,
+                    link=(
+                        'back_right_thai',
+                        'back_right_knee',
+                    )),
+                25:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=25,
+                    link=(
+                        'back_right_knee',
+                        'back_right_paw',
+                    )),
+                3:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=3,
+                    link=(
+                        'upper_jaw',
+                        'mouth_end_left',
+                    )),
+                4:
+                dict(color=[
+                    0,
+                    255,
+                    0,
+                ], id=4, link=(
+                    'nose',
+                    'right_eye',
+                )),
+                5:
+                dict(color=[
+                    0,
+                    255,
+                    0,
+                ], id=5, link=(
+                    'nose',
+                    'left_eye',
+                )),
+                6:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=6,
+                    link=(
+                        'right_eye',
+                        'right_earbase',
+                    )),
+                7:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=7,
+                    link=(
+                        'right_earbase',
+                        'right_earend',
+                    )),
+                8:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=8,
+                    link=(
+                        'left_eye',
+                        'left_earbase',
+                    )),
+                9:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=9,
+                    link=(
+                        'left_earbase',
+                        'left_earend',
+                    ))
+            })),
+        pipeline=[
+            dict(type='LoadImage'),
+            dict(type='GetBBoxCenterScale'),
+            dict(input_size=(
+                256,
+                256,
+            ), type='TopdownAffine'),
+            dict(type='PackPoseInputs'),
+        ],
+        test_mode=True,
+        type='CocoDataset'),
+    drop_last=False,
+    num_workers=2,
+    persistent_workers=False,
+    sampler=dict(
+        _scope_='mmpose', round_up=False, shuffle=False,
+        type='DefaultSampler'))
+test_evaluator = dict(
+    _scope_='mmpose',
+    ann_file='D:/maomi/guge/data/annotations/cat_keypoints_val.json',
+    type='CocoMetric')
+train_cfg = dict(by_epoch=True, max_epochs=100, val_interval=2)
+train_dataloader = dict(
+    batch_size=4,
+    dataset=dict(
+        _scope_='mmpose',
+        ann_file='D:/maomi/guge/data/annotations/cat_keypoints_train.json',
+        data_mode='topdown',
+        data_prefix=dict(img='train/images/'),
+        data_root='data/splits',
+        metainfo=dict(
+            dataset_name='cat_pose_27',
+            joint_weights=[
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+            ],
+            keypoint_info=dict({
+                0:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=0, name='nose', type=''),
+                1:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=1, name='upper_jaw', type=''),
+                10:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=10, name='left_earend', type=''),
+                11:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=11, name='back_base', type=''),
+                12:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=12, name='back_middle', type=''),
+                13:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=13, name='tail_base', type=''),
+                14:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=14, name='tail_end', type=''),
+                15:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=15,
+                    name='front_left_thai',
+                    type=''),
+                16:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=16,
+                    name='front_left_knee',
+                    type=''),
+                17:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=17,
+                    name='front_left_paw',
+                    type=''),
+                18:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=18,
+                    name='front_right_thai',
+                    type=''),
+                19:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=19,
+                    name='front_right_knee',
+                    type=''),
+                2:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=2, name='lower_jaw', type=''),
+                20:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=20,
+                    name='front_right_paw',
+                    type=''),
+                21:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=21,
+                    name='back_left_paw',
+                    type=''),
+                22:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=22,
+                    name='back_left_thai',
+                    type=''),
+                23:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=23,
+                    name='back_left_knee',
+                    type=''),
+                24:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=24,
+                    name='back_right_thai',
+                    type=''),
+                25:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=25,
+                    name='back_right_knee',
+                    type=''),
+                26:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=26,
+                    name='back_right_paw',
+                    type=''),
+                3:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=3,
+                    name='mouth_end_right',
+                    type=''),
+                4:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=4,
+                    name='mouth_end_left',
+                    type=''),
+                5:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=5, name='right_eye', type=''),
+                6:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=6, name='right_earbase', type=''),
+                7:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=7, name='right_earend', type=''),
+                8:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=8, name='left_eye', type=''),
+                9:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=9, name='left_earbase', type='')
+            }),
+            sigmas=[
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+            ],
+            skeleton_info=dict({
+                0:
+                dict(color=[
+                    0,
+                    255,
+                    0,
+                ], id=0, link=(
+                    'nose',
+                    'upper_jaw',
+                )),
+                1:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=1,
+                    link=(
+                        'upper_jaw',
+                        'lower_jaw',
+                    )),
+                10:
+                dict(color=[
+                    0,
+                    255,
+                    0,
+                ], id=10, link=(
+                    'nose',
+                    'back_base',
+                )),
+                11:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=11,
+                    link=(
+                        'back_base',
+                        'back_middle',
+                    )),
+                12:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=12,
+                    link=(
+                        'back_middle',
+                        'tail_base',
+                    )),
+                13:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=13,
+                    link=(
+                        'tail_base',
+                        'tail_end',
+                    )),
+                14:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=14,
+                    link=(
+                        'back_base',
+                        'front_left_thai',
+                    )),
+                15:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=15,
+                    link=(
+                        'front_left_thai',
+                        'front_left_knee',
+                    )),
+                16:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=16,
+                    link=(
+                        'front_left_knee',
+                        'front_left_paw',
+                    )),
+                17:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=17,
+                    link=(
+                        'back_base',
+                        'front_right_thai',
+                    )),
+                18:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=18,
+                    link=(
+                        'front_right_thai',
+                        'front_right_knee',
+                    )),
+                19:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=19,
+                    link=(
+                        'front_right_knee',
+                        'front_right_paw',
+                    )),
+                2:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=2,
+                    link=(
+                        'upper_jaw',
+                        'mouth_end_right',
+                    )),
+                20:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=20,
+                    link=(
+                        'back_middle',
+                        'back_left_thai',
+                    )),
+                21:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=21,
+                    link=(
+                        'back_left_thai',
+                        'back_left_knee',
+                    )),
+                22:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=22,
+                    link=(
+                        'back_left_knee',
+                        'back_left_paw',
+                    )),
+                23:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=23,
+                    link=(
+                        'back_middle',
+                        'back_right_thai',
+                    )),
+                24:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=24,
+                    link=(
+                        'back_right_thai',
+                        'back_right_knee',
+                    )),
+                25:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=25,
+                    link=(
+                        'back_right_knee',
+                        'back_right_paw',
+                    )),
+                3:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=3,
+                    link=(
+                        'upper_jaw',
+                        'mouth_end_left',
+                    )),
+                4:
+                dict(color=[
+                    0,
+                    255,
+                    0,
+                ], id=4, link=(
+                    'nose',
+                    'right_eye',
+                )),
+                5:
+                dict(color=[
+                    0,
+                    255,
+                    0,
+                ], id=5, link=(
+                    'nose',
+                    'left_eye',
+                )),
+                6:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=6,
+                    link=(
+                        'right_eye',
+                        'right_earbase',
+                    )),
+                7:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=7,
+                    link=(
+                        'right_earbase',
+                        'right_earend',
+                    )),
+                8:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=8,
+                    link=(
+                        'left_eye',
+                        'left_earbase',
+                    )),
+                9:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=9,
+                    link=(
+                        'left_earbase',
+                        'left_earend',
+                    ))
+            })),
+        pipeline=[
+            dict(type='LoadImage'),
+            dict(type='GetBBoxCenterScale'),
+            dict(direction='horizontal', type='RandomFlip'),
+            dict(type='RandomHalfBody'),
+            dict(
+                rotate_factor=45,
+                scale_factor=[
+                    0.8,
+                    1.2,
+                ],
+                type='RandomBBoxTransform'),
+            dict(input_size=(
+                256,
+                256,
+            ), type='TopdownAffine'),
+            dict(
+                encoder=dict(
+                    input_size=(
+                        256,
+                        256,
+                    ),
+                    normalize=False,
+                    sigma=(
+                        5.66,
+                        5.66,
+                    ),
+                    simcc_split_ratio=2.0,
+                    type='SimCCLabel',
+                    use_dark=False),
+                type='GenerateTarget'),
+            dict(type='PackPoseInputs'),
+        ],
+        type='CocoDataset'),
+    num_workers=2,
+    persistent_workers=False,
+    sampler=dict(_scope_='mmpose', shuffle=True, type='DefaultSampler'))
+train_pipeline = [
+    dict(type='LoadImage'),
+    dict(type='GetBBoxCenterScale'),
+    dict(direction='horizontal', type='RandomFlip'),
+    dict(type='RandomHalfBody'),
+    dict(
+        rotate_factor=45,
+        scale_factor=[
+            0.8,
+            1.2,
+        ],
+        type='RandomBBoxTransform'),
+    dict(input_size=(
+        256,
+        256,
+    ), type='TopdownAffine'),
+    dict(
+        encoder=dict(
+            input_size=(
+                256,
+                256,
+            ),
+            normalize=False,
+            sigma=(
+                5.66,
+                5.66,
+            ),
+            simcc_split_ratio=2.0,
+            type='SimCCLabel',
+            use_dark=False),
+        type='GenerateTarget'),
+    dict(type='PackPoseInputs'),
+]
+train_pipeline_stage2 = [
+    dict(
+        _scope_='mmpose', backend_args=dict(backend='local'),
+        type='LoadImage'),
+    dict(_scope_='mmpose', type='GetBBoxCenterScale'),
+    dict(_scope_='mmpose', direction='horizontal', type='RandomFlip'),
+    dict(_scope_='mmpose', type='RandomHalfBody'),
+    dict(
+        _scope_='mmpose',
+        rotate_factor=60,
+        scale_factor=[
+            0.75,
+            1.25,
+        ],
+        shift_factor=0.0,
+        type='RandomBBoxTransform'),
+    dict(_scope_='mmpose', input_size=(
+        256,
+        256,
+    ), type='TopdownAffine'),
+    dict(_scope_='mmpose', type='mmdet.YOLOXHSVRandomAug'),
+    dict(
+        _scope_='mmpose',
+        transforms=[
+            dict(p=0.1, type='Blur'),
+            dict(p=0.1, type='MedianBlur'),
+            dict(
+                max_height=0.4,
+                max_holes=1,
+                max_width=0.4,
+                min_height=0.2,
+                min_holes=1,
+                min_width=0.2,
+                p=0.5,
+                type='CoarseDropout'),
+        ],
+        type='Albumentation'),
+    dict(
+        _scope_='mmpose',
+        encoder=dict(
+            input_size=(
+                256,
+                256,
+            ),
+            normalize=False,
+            sigma=(
+                5.66,
+                5.66,
+            ),
+            simcc_split_ratio=2.0,
+            type='SimCCLabel',
+            use_dark=False),
+        type='GenerateTarget'),
+    dict(_scope_='mmpose', type='PackPoseInputs'),
+]
+val_cfg = dict()
+val_dataloader = dict(
+    batch_size=4,
+    dataset=dict(
+        _scope_='mmpose',
+        ann_file='D:/maomi/guge/data/annotations/cat_keypoints_val.json',
+        data_mode='topdown',
+        data_prefix=dict(img='val/images/'),
+        data_root='data/splits',
+        metainfo=dict(
+            dataset_name='cat_pose_27',
+            joint_weights=[
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+            ],
+            keypoint_info=dict({
+                0:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=0, name='nose', type=''),
+                1:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=1, name='upper_jaw', type=''),
+                10:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=10, name='left_earend', type=''),
+                11:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=11, name='back_base', type=''),
+                12:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=12, name='back_middle', type=''),
+                13:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=13, name='tail_base', type=''),
+                14:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=14, name='tail_end', type=''),
+                15:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=15,
+                    name='front_left_thai',
+                    type=''),
+                16:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=16,
+                    name='front_left_knee',
+                    type=''),
+                17:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=17,
+                    name='front_left_paw',
+                    type=''),
+                18:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=18,
+                    name='front_right_thai',
+                    type=''),
+                19:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=19,
+                    name='front_right_knee',
+                    type=''),
+                2:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=2, name='lower_jaw', type=''),
+                20:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=20,
+                    name='front_right_paw',
+                    type=''),
+                21:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=21,
+                    name='back_left_paw',
+                    type=''),
+                22:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=22,
+                    name='back_left_thai',
+                    type=''),
+                23:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=23,
+                    name='back_left_knee',
+                    type=''),
+                24:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=24,
+                    name='back_right_thai',
+                    type=''),
+                25:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=25,
+                    name='back_right_knee',
+                    type=''),
+                26:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=26,
+                    name='back_right_paw',
+                    type=''),
+                3:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=3,
+                    name='mouth_end_right',
+                    type=''),
+                4:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=4,
+                    name='mouth_end_left',
+                    type=''),
+                5:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=5, name='right_eye', type=''),
+                6:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=6, name='right_earbase', type=''),
+                7:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=7, name='right_earend', type=''),
+                8:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=8, name='left_eye', type=''),
+                9:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=9, name='left_earbase', type='')
+            }),
+            sigmas=[
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+            ],
+            skeleton_info=dict({
+                0:
+                dict(color=[
+                    0,
+                    255,
+                    0,
+                ], id=0, link=(
+                    'nose',
+                    'upper_jaw',
+                )),
+                1:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=1,
+                    link=(
+                        'upper_jaw',
+                        'lower_jaw',
+                    )),
+                10:
+                dict(color=[
+                    0,
+                    255,
+                    0,
+                ], id=10, link=(
+                    'nose',
+                    'back_base',
+                )),
+                11:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=11,
+                    link=(
+                        'back_base',
+                        'back_middle',
+                    )),
+                12:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=12,
+                    link=(
+                        'back_middle',
+                        'tail_base',
+                    )),
+                13:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=13,
+                    link=(
+                        'tail_base',
+                        'tail_end',
+                    )),
+                14:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=14,
+                    link=(
+                        'back_base',
+                        'front_left_thai',
+                    )),
+                15:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=15,
+                    link=(
+                        'front_left_thai',
+                        'front_left_knee',
+                    )),
+                16:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=16,
+                    link=(
+                        'front_left_knee',
+                        'front_left_paw',
+                    )),
+                17:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=17,
+                    link=(
+                        'back_base',
+                        'front_right_thai',
+                    )),
+                18:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=18,
+                    link=(
+                        'front_right_thai',
+                        'front_right_knee',
+                    )),
+                19:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=19,
+                    link=(
+                        'front_right_knee',
+                        'front_right_paw',
+                    )),
+                2:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=2,
+                    link=(
+                        'upper_jaw',
+                        'mouth_end_right',
+                    )),
+                20:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=20,
+                    link=(
+                        'back_middle',
+                        'back_left_thai',
+                    )),
+                21:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=21,
+                    link=(
+                        'back_left_thai',
+                        'back_left_knee',
+                    )),
+                22:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=22,
+                    link=(
+                        'back_left_knee',
+                        'back_left_paw',
+                    )),
+                23:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=23,
+                    link=(
+                        'back_middle',
+                        'back_right_thai',
+                    )),
+                24:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=24,
+                    link=(
+                        'back_right_thai',
+                        'back_right_knee',
+                    )),
+                25:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=25,
+                    link=(
+                        'back_right_knee',
+                        'back_right_paw',
+                    )),
+                3:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=3,
+                    link=(
+                        'upper_jaw',
+                        'mouth_end_left',
+                    )),
+                4:
+                dict(color=[
+                    0,
+                    255,
+                    0,
+                ], id=4, link=(
+                    'nose',
+                    'right_eye',
+                )),
+                5:
+                dict(color=[
+                    0,
+                    255,
+                    0,
+                ], id=5, link=(
+                    'nose',
+                    'left_eye',
+                )),
+                6:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=6,
+                    link=(
+                        'right_eye',
+                        'right_earbase',
+                    )),
+                7:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=7,
+                    link=(
+                        'right_earbase',
+                        'right_earend',
+                    )),
+                8:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=8,
+                    link=(
+                        'left_eye',
+                        'left_earbase',
+                    )),
+                9:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=9,
+                    link=(
+                        'left_earbase',
+                        'left_earend',
+                    ))
+            })),
+        pipeline=[
+            dict(type='LoadImage'),
+            dict(type='GetBBoxCenterScale'),
+            dict(input_size=(
+                256,
+                256,
+            ), type='TopdownAffine'),
+            dict(type='PackPoseInputs'),
+        ],
+        test_mode=True,
+        type='CocoDataset'),
+    drop_last=False,
+    num_workers=2,
+    persistent_workers=False,
+    sampler=dict(
+        _scope_='mmpose', round_up=False, shuffle=False,
+        type='DefaultSampler'))
+val_evaluator = dict(
+    _scope_='mmpose',
+    ann_file='D:/maomi/guge/data/annotations/cat_keypoints_val.json',
+    type='CocoMetric')
+val_pipeline = [
+    dict(type='LoadImage'),
+    dict(type='GetBBoxCenterScale'),
+    dict(input_size=(
+        256,
+        256,
+    ), type='TopdownAffine'),
+    dict(type='PackPoseInputs'),
+]
+vis_backends = [
+    dict(_scope_='mmpose', type='LocalVisBackend'),
+]
+visualizer = dict(
+    _scope_='mmpose',
+    name='visualizer',
+    type='Visualizer',
+    vis_backends=[
+        dict(type='LocalVisBackend'),
+    ])
+work_dir = 'runs\\pose_cat27\\stage2_finetune'
+
+2026/05/06 11:52:33 - mmengine - INFO - Distributed training is not used, all SyncBatchNorm (SyncBN) layers in the model will be automatically reverted to BatchNormXd layers if they are used.
+2026/05/06 11:52:33 - mmengine - INFO - Hooks will be executed in the following order:
+before_run:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+before_train:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_train_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) DistSamplerSeedHook                
+ -------------------- 
+before_train_iter:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_train_iter:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+after_train_epoch:
+(NORMAL      ) IterTimerHook                      
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_val:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+before_val_epoch:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+before_val_iter:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_val_iter:
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) PoseVisualizationHook              
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_val_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+after_val:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+after_train:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_test:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+before_test_epoch:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+before_test_iter:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_test_iter:
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) PoseVisualizationHook              
+(NORMAL      ) BadCaseAnalysisHook                
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_test_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) BadCaseAnalysisHook                
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_test:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+after_run:
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+2026/05/06 11:52:40 - mmengine - INFO - load backbone. in model from: https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth
+Name of parameter - Initialization information
+
+backbone.stem.0.conv.weight - torch.Size([24, 3, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stem.0.bn.weight - torch.Size([24]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stem.0.bn.bias - torch.Size([24]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stem.1.conv.weight - torch.Size([24, 24, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stem.1.bn.weight - torch.Size([24]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stem.1.bn.bias - torch.Size([24]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stem.2.conv.weight - torch.Size([48, 24, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stem.2.bn.weight - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stem.2.bn.bias - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.0.conv.weight - torch.Size([96, 48, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.0.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.0.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.main_conv.conv.weight - torch.Size([48, 96, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.main_conv.bn.weight - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.main_conv.bn.bias - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.short_conv.conv.weight - torch.Size([48, 96, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.short_conv.bn.weight - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.short_conv.bn.bias - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.final_conv.conv.weight - torch.Size([96, 96, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.final_conv.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.final_conv.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.0.conv1.conv.weight - torch.Size([48, 48, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.0.conv1.bn.weight - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.0.conv1.bn.bias - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.0.conv2.depthwise_conv.conv.weight - torch.Size([48, 1, 5, 5]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.0.conv2.depthwise_conv.bn.weight - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.0.conv2.depthwise_conv.bn.bias - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.0.conv2.pointwise_conv.conv.weight - torch.Size([48, 48, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.0.conv2.pointwise_conv.bn.weight - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.0.conv2.pointwise_conv.bn.bias - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.1.conv1.conv.weight - torch.Size([48, 48, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.1.conv1.bn.weight - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.1.conv1.bn.bias - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.1.conv2.depthwise_conv.conv.weight - torch.Size([48, 1, 5, 5]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.1.conv2.depthwise_conv.bn.weight - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.1.conv2.depthwise_conv.bn.bias - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.1.conv2.pointwise_conv.conv.weight - torch.Size([48, 48, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.1.conv2.pointwise_conv.bn.weight - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.1.conv2.pointwise_conv.bn.bias - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.attention.fc.weight - torch.Size([96, 96, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.attention.fc.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.0.conv.weight - torch.Size([192, 96, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.0.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.0.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.main_conv.conv.weight - torch.Size([96, 192, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.main_conv.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.main_conv.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.short_conv.conv.weight - torch.Size([96, 192, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.short_conv.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.short_conv.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.final_conv.conv.weight - torch.Size([192, 192, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.final_conv.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.final_conv.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.0.conv1.conv.weight - torch.Size([96, 96, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.0.conv1.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.0.conv1.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.0.conv2.depthwise_conv.conv.weight - torch.Size([96, 1, 5, 5]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.0.conv2.depthwise_conv.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.0.conv2.depthwise_conv.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.0.conv2.pointwise_conv.conv.weight - torch.Size([96, 96, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.0.conv2.pointwise_conv.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.0.conv2.pointwise_conv.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.1.conv1.conv.weight - torch.Size([96, 96, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.1.conv1.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.1.conv1.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.1.conv2.depthwise_conv.conv.weight - torch.Size([96, 1, 5, 5]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.1.conv2.depthwise_conv.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.1.conv2.depthwise_conv.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.1.conv2.pointwise_conv.conv.weight - torch.Size([96, 96, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.1.conv2.pointwise_conv.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.1.conv2.pointwise_conv.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.2.conv1.conv.weight - torch.Size([96, 96, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.2.conv1.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.2.conv1.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.2.conv2.depthwise_conv.conv.weight - torch.Size([96, 1, 5, 5]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.2.conv2.depthwise_conv.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.2.conv2.depthwise_conv.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.2.conv2.pointwise_conv.conv.weight - torch.Size([96, 96, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.2.conv2.pointwise_conv.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.2.conv2.pointwise_conv.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.3.conv1.conv.weight - torch.Size([96, 96, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.3.conv1.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.3.conv1.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.3.conv2.depthwise_conv.conv.weight - torch.Size([96, 1, 5, 5]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.3.conv2.depthwise_conv.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.3.conv2.depthwise_conv.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.3.conv2.pointwise_conv.conv.weight - torch.Size([96, 96, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.3.conv2.pointwise_conv.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.3.conv2.pointwise_conv.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.attention.fc.weight - torch.Size([192, 192, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.attention.fc.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.0.conv.weight - torch.Size([384, 192, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.0.bn.weight - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.0.bn.bias - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.main_conv.conv.weight - torch.Size([192, 384, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.main_conv.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.main_conv.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.short_conv.conv.weight - torch.Size([192, 384, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.short_conv.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.short_conv.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.final_conv.conv.weight - torch.Size([384, 384, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.final_conv.bn.weight - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.final_conv.bn.bias - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.0.conv1.conv.weight - torch.Size([192, 192, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.0.conv1.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.0.conv1.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.0.conv2.depthwise_conv.conv.weight - torch.Size([192, 1, 5, 5]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.0.conv2.depthwise_conv.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.0.conv2.depthwise_conv.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.0.conv2.pointwise_conv.conv.weight - torch.Size([192, 192, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.0.conv2.pointwise_conv.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.0.conv2.pointwise_conv.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.1.conv1.conv.weight - torch.Size([192, 192, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.1.conv1.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.1.conv1.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.1.conv2.depthwise_conv.conv.weight - torch.Size([192, 1, 5, 5]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.1.conv2.depthwise_conv.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.1.conv2.depthwise_conv.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.1.conv2.pointwise_conv.conv.weight - torch.Size([192, 192, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.1.conv2.pointwise_conv.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.1.conv2.pointwise_conv.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.2.conv1.conv.weight - torch.Size([192, 192, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.2.conv1.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.2.conv1.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.2.conv2.depthwise_conv.conv.weight - torch.Size([192, 1, 5, 5]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.2.conv2.depthwise_conv.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.2.conv2.depthwise_conv.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.2.conv2.pointwise_conv.conv.weight - torch.Size([192, 192, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.2.conv2.pointwise_conv.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.2.conv2.pointwise_conv.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.3.conv1.conv.weight - torch.Size([192, 192, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.3.conv1.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.3.conv1.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.3.conv2.depthwise_conv.conv.weight - torch.Size([192, 1, 5, 5]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.3.conv2.depthwise_conv.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.3.conv2.depthwise_conv.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.3.conv2.pointwise_conv.conv.weight - torch.Size([192, 192, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.3.conv2.pointwise_conv.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.3.conv2.pointwise_conv.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.attention.fc.weight - torch.Size([384, 384, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.attention.fc.bias - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.0.conv.weight - torch.Size([768, 384, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.0.bn.weight - torch.Size([768]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.0.bn.bias - torch.Size([768]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.1.conv1.conv.weight - torch.Size([384, 768, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.1.conv1.bn.weight - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.1.conv1.bn.bias - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.1.conv2.conv.weight - torch.Size([768, 1536, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.1.conv2.bn.weight - torch.Size([768]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.1.conv2.bn.bias - torch.Size([768]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.main_conv.conv.weight - torch.Size([384, 768, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.main_conv.bn.weight - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.main_conv.bn.bias - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.short_conv.conv.weight - torch.Size([384, 768, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.short_conv.bn.weight - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.short_conv.bn.bias - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.final_conv.conv.weight - torch.Size([768, 768, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.final_conv.bn.weight - torch.Size([768]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.final_conv.bn.bias - torch.Size([768]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.0.conv1.conv.weight - torch.Size([384, 384, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.0.conv1.bn.weight - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.0.conv1.bn.bias - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.0.conv2.depthwise_conv.conv.weight - torch.Size([384, 1, 5, 5]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.0.conv2.depthwise_conv.bn.weight - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.0.conv2.depthwise_conv.bn.bias - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.0.conv2.pointwise_conv.conv.weight - torch.Size([384, 384, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.0.conv2.pointwise_conv.bn.weight - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.0.conv2.pointwise_conv.bn.bias - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.1.conv1.conv.weight - torch.Size([384, 384, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.1.conv1.bn.weight - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.1.conv1.bn.bias - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.1.conv2.depthwise_conv.conv.weight - torch.Size([384, 1, 5, 5]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.1.conv2.depthwise_conv.bn.weight - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.1.conv2.depthwise_conv.bn.bias - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.1.conv2.pointwise_conv.conv.weight - torch.Size([384, 384, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.1.conv2.pointwise_conv.bn.weight - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.1.conv2.pointwise_conv.bn.bias - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.attention.fc.weight - torch.Size([768, 768, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.attention.fc.bias - torch.Size([768]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+head.final_layer.weight - torch.Size([27, 768, 7, 7]): 
+NormalInit: mean=0, std=0.001, bias=0 
+
+head.final_layer.bias - torch.Size([27]): 
+NormalInit: mean=0, std=0.001, bias=0 
+
+head.mlp.0.g - torch.Size([1]): 
+The value is the same before and after calling `init_weights` of TopdownPoseEstimator  
+
+head.mlp.1.weight - torch.Size([256, 64]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+head.gau.gamma - torch.Size([2, 128]): 
+The value is the same before and after calling `init_weights` of TopdownPoseEstimator  
+
+head.gau.beta - torch.Size([2, 128]): 
+The value is the same before and after calling `init_weights` of TopdownPoseEstimator  
+
+head.gau.o.weight - torch.Size([256, 512]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+head.gau.uv.weight - torch.Size([1152, 256]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+head.gau.ln.g - torch.Size([1]): 
+The value is the same before and after calling `init_weights` of TopdownPoseEstimator  
+
+head.gau.res_scale.scale - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of TopdownPoseEstimator  
+
+head.cls_x.weight - torch.Size([512, 256]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+head.cls_y.weight - torch.Size([512, 256]): 
+NormalInit: mean=0, std=0.01, bias=0 
+2026/05/06 11:52:40 - mmengine - INFO - Load checkpoint from runs/pose_cat27/stage1_freeze/best_coco_AP_epoch_14.pth
+2026/05/06 11:52:40 - mmengine - WARNING - "FileClient" will be deprecated in future. Please use io functions in https://mmengine.readthedocs.io/en/latest/api/fileio.html#file-io
+2026/05/06 11:52:40 - mmengine - INFO - Checkpoints will be saved to D:\maomi\guge\runs\pose_cat27\stage2_finetune.
+2026/05/06 11:52:49 - mmengine - INFO - Epoch(train)   [1][50/57]  lr: 2.000000e-09  eta: 0:16:32  time: 0.175644  data_time: 0.093818  memory: 832  grad_norm: 0.081768  loss: 0.036546  loss_kpt: 0.036546  acc_pose: 0.432099
+2026/05/06 11:52:50 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:52:59 - mmengine - INFO - Epoch(train)   [2][50/57]  lr: 5.000150e-05  eta: 0:15:39  time: 0.173737  data_time: 0.101869  memory: 832  grad_norm: 0.079319  loss: 0.036440  loss_kpt: 0.036440  acc_pose: 0.518519
+2026/05/06 11:52:59 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:53:04 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 11:53:04 - mmengine - INFO - Epoch(val) [2][9/9]    coco/AP: 0.070042  coco/AP .5: 0.360953  coco/AP .75: 0.000000  coco/AP (M): -1.000000  coco/AP (L): 0.070042  coco/AR: 0.106061  coco/AR .5: 0.454545  coco/AR .75: 0.000000  coco/AR (M): -1.000000  coco/AR (L): 0.106061  data_time: 0.303584  time: 0.338846
+2026/05/06 11:53:07 - mmengine - INFO - The best checkpoint with 0.0700 coco/AP at 2 epoch is saved to best_coco_AP_epoch_2.pth.
+2026/05/06 11:53:15 - mmengine - INFO - Epoch(train)   [3][50/57]  lr: 1.000010e-04  eta: 0:15:16  time: 0.173671  data_time: 0.100237  memory: 832  grad_norm: 0.071769  loss: 0.034791  loss_kpt: 0.034791  acc_pose: 0.475309
+2026/05/06 11:53:16 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:53:24 - mmengine - INFO - Epoch(train)   [4][50/57]  lr: 1.500005e-04  eta: 0:14:37  time: 0.155384  data_time: 0.094844  memory: 832  grad_norm: 0.069708  loss: 0.033599  loss_kpt: 0.033599  acc_pose: 0.481481
+2026/05/06 11:53:24 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:53:28 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 11:53:28 - mmengine - INFO - Epoch(val) [4][9/9]    coco/AP: 0.073171  coco/AP .5: 0.411447  coco/AP .75: 0.001980  coco/AP (M): -1.000000  coco/AP (L): 0.073171  coco/AR: 0.124242  coco/AR .5: 0.575758  coco/AR .75: 0.030303  coco/AR (M): -1.000000  coco/AR (L): 0.124242  data_time: 0.255954  time: 0.288956
+2026/05/06 11:53:28 - mmengine - INFO - The previous best checkpoint D:\maomi\guge\runs\pose_cat27\stage2_finetune\best_coco_AP_epoch_2.pth is removed
+2026/05/06 11:53:30 - mmengine - INFO - The best checkpoint with 0.0732 coco/AP at 4 epoch is saved to best_coco_AP_epoch_4.pth.
+2026/05/06 11:53:38 - mmengine - INFO - Epoch(train)   [5][50/57]  lr: 2.000000e-04  eta: 0:14:10  time: 0.156372  data_time: 0.093509  memory: 832  grad_norm: 0.071719  loss: 0.032935  loss_kpt: 0.032935  acc_pose: 0.564815
+2026/05/06 11:53:38 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:53:46 - mmengine - INFO - Epoch(train)   [6][50/57]  lr: 2.000000e-04  eta: 0:13:49  time: 0.155814  data_time: 0.093792  memory: 832  grad_norm: 0.071751  loss: 0.032095  loss_kpt: 0.032095  acc_pose: 0.567901
+2026/05/06 11:53:47 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:53:50 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 11:53:50 - mmengine - INFO - Epoch(val) [6][9/9]    coco/AP: 0.103867  coco/AP .5: 0.461497  coco/AP .75: 0.000000  coco/AP (M): -1.000000  coco/AP (L): 0.103867  coco/AR: 0.160606  coco/AR .5: 0.606061  coco/AR .75: 0.000000  coco/AR (M): -1.000000  coco/AR (L): 0.160606  data_time: 0.255706  time: 0.285485
+2026/05/06 11:53:50 - mmengine - INFO - The previous best checkpoint D:\maomi\guge\runs\pose_cat27\stage2_finetune\best_coco_AP_epoch_4.pth is removed
+2026/05/06 11:53:52 - mmengine - INFO - The best checkpoint with 0.1039 coco/AP at 6 epoch is saved to best_coco_AP_epoch_6.pth.
+2026/05/06 11:54:00 - mmengine - INFO - Epoch(train)   [7][50/57]  lr: 1.999459e-04  eta: 0:13:37  time: 0.163739  data_time: 0.098259  memory: 832  grad_norm: 0.072422  loss: 0.031815  loss_kpt: 0.031815  acc_pose: 0.706790
+2026/05/06 11:54:01 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:54:11 - mmengine - INFO - Epoch(train)   [8][50/57]  lr: 1.997835e-04  eta: 0:13:42  time: 0.190594  data_time: 0.117446  memory: 832  grad_norm: 0.070563  loss: 0.031343  loss_kpt: 0.031343  acc_pose: 0.722222
+2026/05/06 11:54:11 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:54:15 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 11:54:15 - mmengine - INFO - Epoch(val) [8][9/9]    coco/AP: 0.100830  coco/AP .5: 0.549076  coco/AP .75: 0.023515  coco/AP (M): -1.000000  coco/AP (L): 0.100830  coco/AR: 0.166667  coco/AR .5: 0.666667  coco/AR .75: 0.060606  coco/AR (M): -1.000000  coco/AR (L): 0.166667  data_time: 0.270709  time: 0.306550
+2026/05/06 11:54:24 - mmengine - INFO - Epoch(train)   [9][50/57]  lr: 1.995132e-04  eta: 0:13:36  time: 0.174836  data_time: 0.104483  memory: 832  grad_norm: 0.070192  loss: 0.031382  loss_kpt: 0.031382  acc_pose: 0.611111
+2026/05/06 11:54:24 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:54:34 - mmengine - INFO - Epoch(train)  [10][50/57]  lr: 1.991351e-04  eta: 0:13:28  time: 0.172272  data_time: 0.100931  memory: 832  grad_norm: 0.070930  loss: 0.030451  loss_kpt: 0.030451  acc_pose: 0.555556
+2026/05/06 11:54:34 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:54:35 - mmengine - INFO - Saving checkpoint at 10 epochs
+2026/05/06 11:54:42 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 11:54:42 - mmengine - INFO - Epoch(val) [10][9/9]    coco/AP: 0.162109  coco/AP .5: 0.695438  coco/AP .75: 0.012601  coco/AP (M): -1.000000  coco/AP (L): 0.162109  coco/AR: 0.230303  coco/AR .5: 0.787879  coco/AR .75: 0.060606  coco/AR (M): -1.000000  coco/AR (L): 0.230303  data_time: 0.264722  time: 0.298288
+2026/05/06 11:54:42 - mmengine - INFO - The previous best checkpoint D:\maomi\guge\runs\pose_cat27\stage2_finetune\best_coco_AP_epoch_6.pth is removed
+2026/05/06 11:54:46 - mmengine - INFO - The best checkpoint with 0.1621 coco/AP at 10 epoch is saved to best_coco_AP_epoch_10.pth.
+2026/05/06 11:54:59 - mmengine - INFO - Epoch(train)  [11][50/57]  lr: 1.986498e-04  eta: 0:13:21  time: 0.173302  data_time: 0.096928  memory: 832  grad_norm: 0.070073  loss: 0.030932  loss_kpt: 0.030932  acc_pose: 0.657407
+2026/05/06 11:54:59 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:55:09 - mmengine - INFO - Epoch(train)  [12][50/57]  lr: 1.980576e-04  eta: 0:13:17  time: 0.181947  data_time: 0.102557  memory: 832  grad_norm: 0.069958  loss: 0.030074  loss_kpt: 0.030074  acc_pose: 0.722222
+2026/05/06 11:55:09 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:55:14 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 11:55:14 - mmengine - INFO - Epoch(val) [12][9/9]    coco/AP: 0.174750  coco/AP .5: 0.700042  coco/AP .75: 0.050895  coco/AP (M): -1.000000  coco/AP (L): 0.174750  coco/AR: 0.251515  coco/AR .5: 0.787879  coco/AR .75: 0.090909  coco/AR (M): -1.000000  coco/AR (L): 0.251515  data_time: 0.286834  time: 0.320391
+2026/05/06 11:55:14 - mmengine - INFO - The previous best checkpoint D:\maomi\guge\runs\pose_cat27\stage2_finetune\best_coco_AP_epoch_10.pth is removed
+2026/05/06 11:55:17 - mmengine - INFO - The best checkpoint with 0.1748 coco/AP at 12 epoch is saved to best_coco_AP_epoch_12.pth.
+2026/05/06 11:55:30 - mmengine - INFO - Epoch(train)  [13][50/57]  lr: 1.973593e-04  eta: 0:13:10  time: 0.177761  data_time: 0.099338  memory: 832  grad_norm: 0.071034  loss: 0.030389  loss_kpt: 0.030389  acc_pose: 0.608025
+2026/05/06 11:55:31 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:55:40 - mmengine - INFO - Epoch(train)  [14][50/57]  lr: 1.965557e-04  eta: 0:13:02  time: 0.173683  data_time: 0.101319  memory: 832  grad_norm: 0.066999  loss: 0.030924  loss_kpt: 0.030924  acc_pose: 0.660494
+2026/05/06 11:55:40 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:55:44 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 11:55:44 - mmengine - INFO - Epoch(val) [14][9/9]    coco/AP: 0.211937  coco/AP .5: 0.707064  coco/AP .75: 0.001650  coco/AP (M): -1.000000  coco/AP (L): 0.211937  coco/AR: 0.260606  coco/AR .5: 0.757576  coco/AR .75: 0.030303  coco/AR (M): -1.000000  coco/AR (L): 0.260606  data_time: 0.251853  time: 0.284358
+2026/05/06 11:55:44 - mmengine - INFO - The previous best checkpoint D:\maomi\guge\runs\pose_cat27\stage2_finetune\best_coco_AP_epoch_12.pth is removed
+2026/05/06 11:55:47 - mmengine - INFO - The best checkpoint with 0.2119 coco/AP at 14 epoch is saved to best_coco_AP_epoch_14.pth.
+2026/05/06 11:56:00 - mmengine - INFO - Epoch(train)  [15][50/57]  lr: 1.956475e-04  eta: 0:12:54  time: 0.175239  data_time: 0.099181  memory: 832  grad_norm: 0.063467  loss: 0.032557  loss_kpt: 0.032557  acc_pose: 0.429012
+2026/05/06 11:56:01 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:56:10 - mmengine - INFO - Epoch(train)  [16][50/57]  lr: 1.946359e-04  eta: 0:12:45  time: 0.172245  data_time: 0.099736  memory: 832  grad_norm: 0.067113  loss: 0.031784  loss_kpt: 0.031784  acc_pose: 0.611111
+2026/05/06 11:56:10 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:56:14 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 11:56:14 - mmengine - INFO - Epoch(val) [16][9/9]    coco/AP: 0.177690  coco/AP .5: 0.729750  coco/AP .75: 0.001523  coco/AP (M): -1.000000  coco/AP (L): 0.177690  coco/AR: 0.245455  coco/AR .5: 0.818182  coco/AR .75: 0.030303  coco/AR (M): -1.000000  coco/AR (L): 0.245455  data_time: 0.257296  time: 0.290029
+2026/05/06 11:56:22 - mmengine - INFO - Epoch(train)  [17][50/57]  lr: 1.935219e-04  eta: 0:12:34  time: 0.164715  data_time: 0.093966  memory: 832  grad_norm: 0.064083  loss: 0.031610  loss_kpt: 0.031610  acc_pose: 0.574074
+2026/05/06 11:56:23 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:56:31 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:56:32 - mmengine - INFO - Epoch(train)  [18][50/57]  lr: 1.923067e-04  eta: 0:12:26  time: 0.176361  data_time: 0.102939  memory: 832  grad_norm: 0.059169  loss: 0.030993  loss_kpt: 0.030993  acc_pose: 0.459877
+2026/05/06 11:56:32 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:56:36 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 11:56:36 - mmengine - INFO - Epoch(val) [18][9/9]    coco/AP: 0.207367  coco/AP .5: 0.772185  coco/AP .75: 0.005545  coco/AP (M): -1.000000  coco/AP (L): 0.207367  coco/AR: 0.281818  coco/AR .5: 0.848485  coco/AR .75: 0.060606  coco/AR (M): -1.000000  coco/AR (L): 0.281818  data_time: 0.258771  time: 0.291647
+2026/05/06 11:56:45 - mmengine - INFO - Epoch(train)  [19][50/57]  lr: 1.909916e-04  eta: 0:12:18  time: 0.179142  data_time: 0.100809  memory: 832  grad_norm: 0.061129  loss: 0.030817  loss_kpt: 0.030817  acc_pose: 0.577160
+2026/05/06 11:56:46 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:56:55 - mmengine - INFO - Epoch(train)  [20][50/57]  lr: 1.895782e-04  eta: 0:12:08  time: 0.166750  data_time: 0.096445  memory: 832  grad_norm: 0.062488  loss: 0.030254  loss_kpt: 0.030254  acc_pose: 0.586420
+2026/05/06 11:56:55 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:56:56 - mmengine - INFO - Saving checkpoint at 20 epochs
+2026/05/06 11:57:03 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 11:57:03 - mmengine - INFO - Epoch(val) [20][9/9]    coco/AP: 0.269513  coco/AP .5: 0.867304  coco/AP .75: 0.005545  coco/AP (M): -1.000000  coco/AP (L): 0.269513  coco/AR: 0.339394  coco/AR .5: 0.909091  coco/AR .75: 0.060606  coco/AR (M): -1.000000  coco/AR (L): 0.339394  data_time: 0.277280  time: 0.322872
+2026/05/06 11:57:03 - mmengine - INFO - The previous best checkpoint D:\maomi\guge\runs\pose_cat27\stage2_finetune\best_coco_AP_epoch_14.pth is removed
+2026/05/06 11:57:06 - mmengine - INFO - The best checkpoint with 0.2695 coco/AP at 20 epoch is saved to best_coco_AP_epoch_20.pth.
+2026/05/06 11:57:19 - mmengine - INFO - Epoch(train)  [21][50/57]  lr: 1.880679e-04  eta: 0:12:00  time: 0.179428  data_time: 0.103941  memory: 832  grad_norm: 0.060362  loss: 0.029979  loss_kpt: 0.029979  acc_pose: 0.629630
+2026/05/06 11:57:20 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:57:29 - mmengine - INFO - Epoch(train)  [22][50/57]  lr: 1.864624e-04  eta: 0:11:51  time: 0.168923  data_time: 0.097267  memory: 832  grad_norm: 0.062757  loss: 0.030344  loss_kpt: 0.030344  acc_pose: 0.685185
+2026/05/06 11:57:29 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:57:33 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 11:57:33 - mmengine - INFO - Epoch(val) [22][9/9]    coco/AP: 0.296098  coco/AP .5: 0.815803  coco/AP .75: 0.020594  coco/AP (M): -1.000000  coco/AP (L): 0.296098  coco/AR: 0.354545  coco/AR .5: 0.878788  coco/AR .75: 0.121212  coco/AR (M): -1.000000  coco/AR (L): 0.354545  data_time: 0.276102  time: 0.312710
+2026/05/06 11:57:33 - mmengine - INFO - The previous best checkpoint D:\maomi\guge\runs\pose_cat27\stage2_finetune\best_coco_AP_epoch_20.pth is removed
+2026/05/06 11:57:37 - mmengine - INFO - The best checkpoint with 0.2961 coco/AP at 22 epoch is saved to best_coco_AP_epoch_22.pth.
+2026/05/06 11:57:50 - mmengine - INFO - Epoch(train)  [23][50/57]  lr: 1.847634e-04  eta: 0:11:42  time: 0.175838  data_time: 0.102148  memory: 832  grad_norm: 0.068849  loss: 0.029340  loss_kpt: 0.029340  acc_pose: 0.574074
+2026/05/06 11:57:50 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:57:59 - mmengine - INFO - Epoch(train)  [24][50/57]  lr: 1.829729e-04  eta: 0:11:33  time: 0.171613  data_time: 0.099209  memory: 832  grad_norm: 0.060820  loss: 0.029846  loss_kpt: 0.029846  acc_pose: 0.688272
+2026/05/06 11:58:00 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:58:04 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 11:58:04 - mmengine - INFO - Epoch(val) [24][9/9]    coco/AP: 0.288670  coco/AP .5: 0.873285  coco/AP .75: 0.044195  coco/AP (M): -1.000000  coco/AP (L): 0.288670  coco/AR: 0.351515  coco/AR .5: 0.909091  coco/AR .75: 0.121212  coco/AR (M): -1.000000  coco/AR (L): 0.351515  data_time: 0.252769  time: 0.285615
+2026/05/06 11:58:12 - mmengine - INFO - Epoch(train)  [25][50/57]  lr: 1.810927e-04  eta: 0:11:24  time: 0.175915  data_time: 0.102560  memory: 832  grad_norm: 0.059456  loss: 0.029374  loss_kpt: 0.029374  acc_pose: 0.509259
+2026/05/06 11:58:13 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:58:22 - mmengine - INFO - Epoch(train)  [26][50/57]  lr: 1.791249e-04  eta: 0:11:14  time: 0.166093  data_time: 0.094857  memory: 832  grad_norm: 0.061490  loss: 0.029176  loss_kpt: 0.029176  acc_pose: 0.595679
+2026/05/06 11:58:22 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:58:26 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 11:58:26 - mmengine - INFO - Epoch(val) [26][9/9]    coco/AP: 0.323147  coco/AP .5: 0.866535  coco/AP .75: 0.106897  coco/AP (M): -1.000000  coco/AP (L): 0.323147  coco/AR: 0.384848  coco/AR .5: 0.909091  coco/AR .75: 0.212121  coco/AR (M): -1.000000  coco/AR (L): 0.384848  data_time: 0.258907  time: 0.292892
+2026/05/06 11:58:26 - mmengine - INFO - The previous best checkpoint D:\maomi\guge\runs\pose_cat27\stage2_finetune\best_coco_AP_epoch_22.pth is removed
+2026/05/06 11:58:29 - mmengine - INFO - The best checkpoint with 0.3231 coco/AP at 26 epoch is saved to best_coco_AP_epoch_26.pth.
+2026/05/06 11:58:42 - mmengine - INFO - Epoch(train)  [27][50/57]  lr: 1.770717e-04  eta: 0:11:04  time: 0.166169  data_time: 0.095718  memory: 832  grad_norm: 0.060378  loss: 0.028828  loss_kpt: 0.028828  acc_pose: 0.592593
+2026/05/06 11:58:42 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:58:51 - mmengine - INFO - Epoch(train)  [28][50/57]  lr: 1.749353e-04  eta: 0:10:54  time: 0.166286  data_time: 0.096949  memory: 832  grad_norm: 0.059622  loss: 0.028647  loss_kpt: 0.028647  acc_pose: 0.731481
+2026/05/06 11:58:51 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:58:55 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 11:58:55 - mmengine - INFO - Epoch(val) [28][9/9]    coco/AP: 0.327810  coco/AP .5: 0.881463  coco/AP .75: 0.138061  coco/AP (M): -1.000000  coco/AP (L): 0.327810  coco/AR: 0.381818  coco/AR .5: 0.909091  coco/AR .75: 0.242424  coco/AR (M): -1.000000  coco/AR (L): 0.381818  data_time: 0.255159  time: 0.290933
+2026/05/06 11:58:55 - mmengine - INFO - The previous best checkpoint D:\maomi\guge\runs\pose_cat27\stage2_finetune\best_coco_AP_epoch_26.pth is removed
+2026/05/06 11:58:59 - mmengine - INFO - The best checkpoint with 0.3278 coco/AP at 28 epoch is saved to best_coco_AP_epoch_28.pth.
+2026/05/06 11:59:12 - mmengine - INFO - Epoch(train)  [29][50/57]  lr: 1.727181e-04  eta: 0:10:46  time: 0.180791  data_time: 0.105999  memory: 832  grad_norm: 0.061927  loss: 0.028860  loss_kpt: 0.028860  acc_pose: 0.762346
+2026/05/06 11:59:12 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:59:22 - mmengine - INFO - Epoch(train)  [30][50/57]  lr: 1.704224e-04  eta: 0:10:38  time: 0.180453  data_time: 0.105809  memory: 832  grad_norm: 0.058609  loss: 0.027849  loss_kpt: 0.027849  acc_pose: 0.712963
+2026/05/06 11:59:22 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:59:23 - mmengine - INFO - Saving checkpoint at 30 epochs
+2026/05/06 11:59:30 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 11:59:30 - mmengine - INFO - Epoch(val) [30][9/9]    coco/AP: 0.333241  coco/AP .5: 0.915050  coco/AP .75: 0.189758  coco/AP (M): -1.000000  coco/AP (L): 0.333241  coco/AR: 0.384848  coco/AR .5: 0.939394  coco/AR .75: 0.272727  coco/AR (M): -1.000000  coco/AR (L): 0.384848  data_time: 0.303877  time: 0.346415
+2026/05/06 11:59:30 - mmengine - INFO - The previous best checkpoint D:\maomi\guge\runs\pose_cat27\stage2_finetune\best_coco_AP_epoch_28.pth is removed
+2026/05/06 11:59:34 - mmengine - INFO - The best checkpoint with 0.3332 coco/AP at 30 epoch is saved to best_coco_AP_epoch_30.pth.
+2026/05/06 11:59:47 - mmengine - INFO - Epoch(train)  [31][50/57]  lr: 1.680509e-04  eta: 0:10:31  time: 0.186446  data_time: 0.110165  memory: 832  grad_norm: 0.060988  loss: 0.027452  loss_kpt: 0.027452  acc_pose: 0.768519
+2026/05/06 11:59:47 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 11:59:57 - mmengine - INFO - Epoch(train)  [32][50/57]  lr: 1.656060e-04  eta: 0:10:22  time: 0.178261  data_time: 0.102933  memory: 832  grad_norm: 0.061264  loss: 0.027533  loss_kpt: 0.027533  acc_pose: 0.697531
+2026/05/06 11:59:57 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:00:01 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:00:01 - mmengine - INFO - Epoch(val) [32][9/9]    coco/AP: 0.354116  coco/AP .5: 0.958596  coco/AP .75: 0.141224  coco/AP (M): -1.000000  coco/AP (L): 0.354116  coco/AR: 0.400000  coco/AR .5: 0.969697  coco/AR .75: 0.212121  coco/AR (M): -1.000000  coco/AR (L): 0.400000  data_time: 0.279282  time: 0.314324
+2026/05/06 12:00:01 - mmengine - INFO - The previous best checkpoint D:\maomi\guge\runs\pose_cat27\stage2_finetune\best_coco_AP_epoch_30.pth is removed
+2026/05/06 12:00:05 - mmengine - INFO - The best checkpoint with 0.3541 coco/AP at 32 epoch is saved to best_coco_AP_epoch_32.pth.
+2026/05/06 12:00:18 - mmengine - INFO - Epoch(train)  [33][50/57]  lr: 1.630905e-04  eta: 0:10:14  time: 0.178757  data_time: 0.102591  memory: 832  grad_norm: 0.059866  loss: 0.027379  loss_kpt: 0.027379  acc_pose: 0.805556
+2026/05/06 12:00:18 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:00:28 - mmengine - INFO - Epoch(train)  [34][50/57]  lr: 1.605070e-04  eta: 0:10:06  time: 0.184885  data_time: 0.102846  memory: 832  grad_norm: 0.063228  loss: 0.027599  loss_kpt: 0.027599  acc_pose: 0.651235
+2026/05/06 12:00:29 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:00:33 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:00:33 - mmengine - INFO - Epoch(val) [34][9/9]    coco/AP: 0.349111  coco/AP .5: 0.917099  coco/AP .75: 0.092465  coco/AP (M): -1.000000  coco/AP (L): 0.349111  coco/AR: 0.396970  coco/AR .5: 0.939394  coco/AR .75: 0.181818  coco/AR (M): -1.000000  coco/AR (L): 0.396970  data_time: 0.262344  time: 0.298046
+2026/05/06 12:00:41 - mmengine - INFO - Epoch(train)  [35][50/57]  lr: 1.578585e-04  eta: 0:09:57  time: 0.175756  data_time: 0.101790  memory: 832  grad_norm: 0.059913  loss: 0.026776  loss_kpt: 0.026776  acc_pose: 0.638889
+2026/05/06 12:00:42 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:00:48 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:00:51 - mmengine - INFO - Epoch(train)  [36][50/57]  lr: 1.551479e-04  eta: 0:09:47  time: 0.171584  data_time: 0.096209  memory: 832  grad_norm: 0.060072  loss: 0.026899  loss_kpt: 0.026899  acc_pose: 0.759259
+2026/05/06 12:00:51 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:00:56 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:00:56 - mmengine - INFO - Epoch(val) [36][9/9]    coco/AP: 0.363056  coco/AP .5: 0.907880  coco/AP .75: 0.172889  coco/AP (M): -1.000000  coco/AP (L): 0.363056  coco/AR: 0.424242  coco/AR .5: 0.939394  coco/AR .75: 0.272727  coco/AR (M): -1.000000  coco/AR (L): 0.424242  data_time: 0.292269  time: 0.326139
+2026/05/06 12:00:56 - mmengine - INFO - The previous best checkpoint D:\maomi\guge\runs\pose_cat27\stage2_finetune\best_coco_AP_epoch_32.pth is removed
+2026/05/06 12:01:00 - mmengine - INFO - The best checkpoint with 0.3631 coco/AP at 36 epoch is saved to best_coco_AP_epoch_36.pth.
+2026/05/06 12:01:12 - mmengine - INFO - Epoch(train)  [37][50/57]  lr: 1.523780e-04  eta: 0:09:38  time: 0.171183  data_time: 0.095012  memory: 832  grad_norm: 0.064096  loss: 0.027053  loss_kpt: 0.027053  acc_pose: 0.845679
+2026/05/06 12:01:13 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:01:22 - mmengine - INFO - Epoch(train)  [38][50/57]  lr: 1.495519e-04  eta: 0:09:29  time: 0.172212  data_time: 0.096800  memory: 832  grad_norm: 0.061592  loss: 0.026605  loss_kpt: 0.026605  acc_pose: 0.740741
+2026/05/06 12:01:22 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:01:27 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:01:27 - mmengine - INFO - Epoch(val) [38][9/9]    coco/AP: 0.399105  coco/AP .5: 0.957696  coco/AP .75: 0.129842  coco/AP (M): -1.000000  coco/AP (L): 0.399105  coco/AR: 0.451515  coco/AR .5: 0.969697  coco/AR .75: 0.242424  coco/AR (M): -1.000000  coco/AR (L): 0.451515  data_time: 0.291011  time: 0.326026
+2026/05/06 12:01:27 - mmengine - INFO - The previous best checkpoint D:\maomi\guge\runs\pose_cat27\stage2_finetune\best_coco_AP_epoch_36.pth is removed
+2026/05/06 12:01:30 - mmengine - INFO - The best checkpoint with 0.3991 coco/AP at 38 epoch is saved to best_coco_AP_epoch_38.pth.
+2026/05/06 12:01:43 - mmengine - INFO - Epoch(train)  [39][50/57]  lr: 1.466728e-04  eta: 0:09:20  time: 0.177440  data_time: 0.102751  memory: 832  grad_norm: 0.059850  loss: 0.026637  loss_kpt: 0.026637  acc_pose: 0.787037
+2026/05/06 12:01:43 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:01:52 - mmengine - INFO - Epoch(train)  [40][50/57]  lr: 1.437437e-04  eta: 0:09:11  time: 0.172953  data_time: 0.099960  memory: 832  grad_norm: 0.061286  loss: 0.026189  loss_kpt: 0.026189  acc_pose: 0.787037
+2026/05/06 12:01:53 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:01:53 - mmengine - INFO - Saving checkpoint at 40 epochs
+2026/05/06 12:02:00 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:02:00 - mmengine - INFO - Epoch(val) [40][9/9]    coco/AP: 0.378098  coco/AP .5: 0.913945  coco/AP .75: 0.185962  coco/AP (M): -1.000000  coco/AP (L): 0.378098  coco/AR: 0.427273  coco/AR .5: 0.939394  coco/AR .75: 0.272727  coco/AR (M): -1.000000  coco/AR (L): 0.427273  data_time: 0.270146  time: 0.304229
+2026/05/06 12:02:09 - mmengine - INFO - Epoch(train)  [41][50/57]  lr: 1.407678e-04  eta: 0:09:01  time: 0.172319  data_time: 0.099799  memory: 832  grad_norm: 0.061712  loss: 0.026043  loss_kpt: 0.026043  acc_pose: 0.691358
+2026/05/06 12:02:10 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:02:20 - mmengine - INFO - Epoch(train)  [42][50/57]  lr: 1.377485e-04  eta: 0:08:54  time: 0.194417  data_time: 0.117306  memory: 832  grad_norm: 0.061185  loss: 0.025888  loss_kpt: 0.025888  acc_pose: 0.787037
+2026/05/06 12:02:20 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:02:24 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:02:24 - mmengine - INFO - Epoch(val) [42][9/9]    coco/AP: 0.411527  coco/AP .5: 1.000000  coco/AP .75: 0.120046  coco/AP (M): -1.000000  coco/AP (L): 0.411527  coco/AR: 0.454545  coco/AR .5: 1.000000  coco/AR .75: 0.242424  coco/AR (M): -1.000000  coco/AR (L): 0.454545  data_time: 0.272718  time: 0.307726
+2026/05/06 12:02:24 - mmengine - INFO - The previous best checkpoint D:\maomi\guge\runs\pose_cat27\stage2_finetune\best_coco_AP_epoch_38.pth is removed
+2026/05/06 12:02:28 - mmengine - INFO - The best checkpoint with 0.4115 coco/AP at 42 epoch is saved to best_coco_AP_epoch_42.pth.
+2026/05/06 12:02:40 - mmengine - INFO - Epoch(train)  [43][50/57]  lr: 1.346890e-04  eta: 0:08:45  time: 0.173532  data_time: 0.100275  memory: 832  grad_norm: 0.064330  loss: 0.026177  loss_kpt: 0.026177  acc_pose: 0.765432
+2026/05/06 12:02:41 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:02:49 - mmengine - INFO - Epoch(train)  [44][50/57]  lr: 1.315927e-04  eta: 0:08:35  time: 0.166884  data_time: 0.094730  memory: 832  grad_norm: 0.063057  loss: 0.026023  loss_kpt: 0.026023  acc_pose: 0.685185
+2026/05/06 12:02:50 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:02:54 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:02:54 - mmengine - INFO - Epoch(val) [44][9/9]    coco/AP: 0.442487  coco/AP .5: 1.000000  coco/AP .75: 0.217321  coco/AP (M): -1.000000  coco/AP (L): 0.442487  coco/AR: 0.481818  coco/AR .5: 1.000000  coco/AR .75: 0.333333  coco/AR (M): -1.000000  coco/AR (L): 0.481818  data_time: 0.285985  time: 0.313938
+2026/05/06 12:02:54 - mmengine - INFO - The previous best checkpoint D:\maomi\guge\runs\pose_cat27\stage2_finetune\best_coco_AP_epoch_42.pth is removed
+2026/05/06 12:02:57 - mmengine - INFO - The best checkpoint with 0.4425 coco/AP at 44 epoch is saved to best_coco_AP_epoch_44.pth.
+2026/05/06 12:03:10 - mmengine - INFO - Epoch(train)  [45][50/57]  lr: 1.284629e-04  eta: 0:08:25  time: 0.165840  data_time: 0.094780  memory: 832  grad_norm: 0.061813  loss: 0.025428  loss_kpt: 0.025428  acc_pose: 0.774691
+2026/05/06 12:03:10 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:03:19 - mmengine - INFO - Epoch(train)  [46][50/57]  lr: 1.253031e-04  eta: 0:08:16  time: 0.170533  data_time: 0.096845  memory: 832  grad_norm: 0.058791  loss: 0.025116  loss_kpt: 0.025116  acc_pose: 0.830247
+2026/05/06 12:03:20 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:03:23 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:03:23 - mmengine - INFO - Epoch(val) [46][9/9]    coco/AP: 0.443094  coco/AP .5: 1.000000  coco/AP .75: 0.236181  coco/AP (M): -1.000000  coco/AP (L): 0.443094  coco/AR: 0.490909  coco/AR .5: 1.000000  coco/AR .75: 0.363636  coco/AR (M): -1.000000  coco/AR (L): 0.490909  data_time: 0.249916  time: 0.285338
+2026/05/06 12:03:23 - mmengine - INFO - The previous best checkpoint D:\maomi\guge\runs\pose_cat27\stage2_finetune\best_coco_AP_epoch_44.pth is removed
+2026/05/06 12:03:27 - mmengine - INFO - The best checkpoint with 0.4431 coco/AP at 46 epoch is saved to best_coco_AP_epoch_46.pth.
+2026/05/06 12:03:39 - mmengine - INFO - Epoch(train)  [47][50/57]  lr: 1.221167e-04  eta: 0:08:07  time: 0.175683  data_time: 0.098782  memory: 832  grad_norm: 0.063155  loss: 0.025177  loss_kpt: 0.025177  acc_pose: 0.861111
+2026/05/06 12:03:40 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:03:49 - mmengine - INFO - Epoch(train)  [48][50/57]  lr: 1.189072e-04  eta: 0:07:57  time: 0.167740  data_time: 0.094608  memory: 832  grad_norm: 0.061955  loss: 0.024668  loss_kpt: 0.024668  acc_pose: 0.731481
+2026/05/06 12:03:49 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:03:53 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:03:53 - mmengine - INFO - Epoch(val) [48][9/9]    coco/AP: 0.423883  coco/AP .5: 0.957696  coco/AP .75: 0.201633  coco/AP (M): -1.000000  coco/AP (L): 0.423883  coco/AR: 0.475758  coco/AR .5: 0.969697  coco/AR .75: 0.333333  coco/AR (M): -1.000000  coco/AR (L): 0.475758  data_time: 0.251303  time: 0.281631
+2026/05/06 12:04:01 - mmengine - INFO - Epoch(train)  [49][50/57]  lr: 1.156781e-04  eta: 0:07:48  time: 0.172318  data_time: 0.099384  memory: 832  grad_norm: 0.061567  loss: 0.024738  loss_kpt: 0.024738  acc_pose: 0.777778
+2026/05/06 12:04:02 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:04:11 - mmengine - INFO - Epoch(train)  [50][50/57]  lr: 1.124330e-04  eta: 0:07:39  time: 0.178249  data_time: 0.106188  memory: 832  grad_norm: 0.064991  loss: 0.024287  loss_kpt: 0.024287  acc_pose: 0.888889
+2026/05/06 12:04:12 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:04:12 - mmengine - INFO - Saving checkpoint at 50 epochs
+2026/05/06 12:04:19 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:04:19 - mmengine - INFO - Epoch(val) [50][9/9]    coco/AP: 0.452725  coco/AP .5: 1.000000  coco/AP .75: 0.192574  coco/AP (M): -1.000000  coco/AP (L): 0.452725  coco/AR: 0.493939  coco/AR .5: 1.000000  coco/AR .75: 0.303030  coco/AR (M): -1.000000  coco/AR (L): 0.493939  data_time: 0.269995  time: 0.308281
+2026/05/06 12:04:19 - mmengine - INFO - The previous best checkpoint D:\maomi\guge\runs\pose_cat27\stage2_finetune\best_coco_AP_epoch_46.pth is removed
+2026/05/06 12:04:23 - mmengine - INFO - The best checkpoint with 0.4527 coco/AP at 50 epoch is saved to best_coco_AP_epoch_50.pth.
+2026/05/06 12:04:35 - mmengine - INFO - Epoch(train)  [51][50/57]  lr: 1.091754e-04  eta: 0:07:30  time: 0.172536  data_time: 0.100906  memory: 832  grad_norm: 0.063743  loss: 0.024103  loss_kpt: 0.024103  acc_pose: 0.777778
+2026/05/06 12:04:36 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:04:44 - mmengine - INFO - Epoch(train)  [52][50/57]  lr: 1.059088e-04  eta: 0:07:20  time: 0.158969  data_time: 0.096392  memory: 832  grad_norm: 0.063381  loss: 0.024279  loss_kpt: 0.024279  acc_pose: 0.811728
+2026/05/06 12:04:44 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:04:48 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:04:48 - mmengine - INFO - Epoch(val) [52][9/9]    coco/AP: 0.441742  coco/AP .5: 1.000000  coco/AP .75: 0.156256  coco/AP (M): -1.000000  coco/AP (L): 0.441742  coco/AR: 0.478788  coco/AR .5: 1.000000  coco/AR .75: 0.242424  coco/AR (M): -1.000000  coco/AR (L): 0.478788  data_time: 0.252550  time: 0.284079
+2026/05/06 12:04:55 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:04:56 - mmengine - INFO - Epoch(train)  [53][50/57]  lr: 1.026369e-04  eta: 0:07:10  time: 0.154713  data_time: 0.093321  memory: 832  grad_norm: 0.062105  loss: 0.024475  loss_kpt: 0.024475  acc_pose: 0.746914
+2026/05/06 12:04:56 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:05:04 - mmengine - INFO - Epoch(train)  [54][50/57]  lr: 9.936314e-05  eta: 0:07:00  time: 0.153250  data_time: 0.091663  memory: 832  grad_norm: 0.064420  loss: 0.024305  loss_kpt: 0.024305  acc_pose: 0.842593
+2026/05/06 12:05:05 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:05:08 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:05:08 - mmengine - INFO - Epoch(val) [54][9/9]    coco/AP: 0.439375  coco/AP .5: 1.000000  coco/AP .75: 0.211783  coco/AP (M): -1.000000  coco/AP (L): 0.439375  coco/AR: 0.487879  coco/AR .5: 1.000000  coco/AR .75: 0.333333  coco/AR (M): -1.000000  coco/AR (L): 0.487879  data_time: 0.251088  time: 0.276559
+2026/05/06 12:05:16 - mmengine - INFO - Epoch(train)  [55][50/57]  lr: 9.609121e-05  eta: 0:06:50  time: 0.158800  data_time: 0.094182  memory: 832  grad_norm: 0.061296  loss: 0.023604  loss_kpt: 0.023604  acc_pose: 0.824074
+2026/05/06 12:05:16 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:05:24 - mmengine - INFO - Epoch(train)  [56][50/57]  lr: 9.282464e-05  eta: 0:06:40  time: 0.154825  data_time: 0.092432  memory: 832  grad_norm: 0.061467  loss: 0.023850  loss_kpt: 0.023850  acc_pose: 0.750000
+2026/05/06 12:05:25 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:05:28 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:05:28 - mmengine - INFO - Epoch(val) [56][9/9]    coco/AP: 0.462512  coco/AP .5: 1.000000  coco/AP .75: 0.296138  coco/AP (M): -1.000000  coco/AP (L): 0.462512  coco/AR: 0.509091  coco/AR .5: 1.000000  coco/AR .75: 0.424242  coco/AR (M): -1.000000  coco/AR (L): 0.509091  data_time: 0.250873  time: 0.284178
+2026/05/06 12:05:28 - mmengine - INFO - The previous best checkpoint D:\maomi\guge\runs\pose_cat27\stage2_finetune\best_coco_AP_epoch_50.pth is removed
+2026/05/06 12:05:30 - mmengine - INFO - The best checkpoint with 0.4625 coco/AP at 56 epoch is saved to best_coco_AP_epoch_56.pth.
+2026/05/06 12:05:40 - mmengine - INFO - Epoch(train)  [57][50/57]  lr: 8.956702e-05  eta: 0:06:31  time: 0.156938  data_time: 0.091932  memory: 832  grad_norm: 0.065758  loss: 0.023855  loss_kpt: 0.023855  acc_pose: 0.793210
+2026/05/06 12:05:41 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:05:48 - mmengine - INFO - Epoch(train)  [58][50/57]  lr: 8.632190e-05  eta: 0:06:21  time: 0.151139  data_time: 0.090612  memory: 832  grad_norm: 0.065763  loss: 0.023258  loss_kpt: 0.023258  acc_pose: 0.839506
+2026/05/06 12:05:49 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:05:52 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:05:52 - mmengine - INFO - Epoch(val) [58][9/9]    coco/AP: 0.446232  coco/AP .5: 1.000000  coco/AP .75: 0.237624  coco/AP (M): -1.000000  coco/AP (L): 0.446232  coco/AR: 0.496970  coco/AR .5: 1.000000  coco/AR .75: 0.363636  coco/AR (M): -1.000000  coco/AR (L): 0.496970  data_time: 0.250090  time: 0.281940
+2026/05/06 12:06:00 - mmengine - INFO - Epoch(train)  [59][50/57]  lr: 8.309283e-05  eta: 0:06:11  time: 0.154567  data_time: 0.092800  memory: 832  grad_norm: 0.062248  loss: 0.023518  loss_kpt: 0.023518  acc_pose: 0.805556
+2026/05/06 12:06:01 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:06:09 - mmengine - INFO - Epoch(train)  [60][50/57]  lr: 7.988334e-05  eta: 0:06:01  time: 0.155210  data_time: 0.092585  memory: 832  grad_norm: 0.062061  loss: 0.023372  loss_kpt: 0.023372  acc_pose: 0.805556
+2026/05/06 12:06:09 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:06:09 - mmengine - INFO - Saving checkpoint at 60 epochs
+2026/05/06 12:06:15 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:06:15 - mmengine - INFO - Epoch(val) [60][9/9]    coco/AP: 0.461879  coco/AP .5: 1.000000  coco/AP .75: 0.266941  coco/AP (M): -1.000000  coco/AP (L): 0.461879  coco/AR: 0.500000  coco/AR .5: 1.000000  coco/AR .75: 0.393939  coco/AR (M): -1.000000  coco/AR (L): 0.500000  data_time: 0.248588  time: 0.277995
+2026/05/06 12:06:22 - mmengine - INFO - Epoch(train)  [61][50/57]  lr: 7.669694e-05  eta: 0:05:52  time: 0.153423  data_time: 0.092421  memory: 832  grad_norm: 0.063148  loss: 0.023041  loss_kpt: 0.023041  acc_pose: 0.808642
+2026/05/06 12:06:23 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:06:31 - mmengine - INFO - Epoch(train)  [62][50/57]  lr: 7.353711e-05  eta: 0:05:42  time: 0.155816  data_time: 0.093809  memory: 832  grad_norm: 0.065195  loss: 0.023227  loss_kpt: 0.023227  acc_pose: 0.833333
+2026/05/06 12:06:31 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:06:35 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:06:35 - mmengine - INFO - Epoch(val) [62][9/9]    coco/AP: 0.455796  coco/AP .5: 1.000000  coco/AP .75: 0.265743  coco/AP (M): -1.000000  coco/AP (L): 0.455796  coco/AR: 0.503030  coco/AR .5: 1.000000  coco/AR .75: 0.393939  coco/AR (M): -1.000000  coco/AR (L): 0.503030  data_time: 0.247888  time: 0.278326
+2026/05/06 12:06:42 - mmengine - INFO - Epoch(train)  [63][50/57]  lr: 7.040732e-05  eta: 0:05:33  time: 0.152067  data_time: 0.091565  memory: 832  grad_norm: 0.062936  loss: 0.022867  loss_kpt: 0.022867  acc_pose: 0.700617
+2026/05/06 12:06:43 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:06:51 - mmengine - INFO - Epoch(train)  [64][50/57]  lr: 6.731098e-05  eta: 0:05:23  time: 0.152652  data_time: 0.092654  memory: 832  grad_norm: 0.065072  loss: 0.022536  loss_kpt: 0.022536  acc_pose: 0.879630
+2026/05/06 12:06:51 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:06:55 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:06:55 - mmengine - INFO - Epoch(val) [64][9/9]    coco/AP: 0.471463  coco/AP .5: 1.000000  coco/AP .75: 0.223077  coco/AP (M): -1.000000  coco/AP (L): 0.471463  coco/AR: 0.515152  coco/AR .5: 1.000000  coco/AR .75: 0.333333  coco/AR (M): -1.000000  coco/AR (L): 0.515152  data_time: 0.249855  time: 0.282994
+2026/05/06 12:06:55 - mmengine - INFO - The previous best checkpoint D:\maomi\guge\runs\pose_cat27\stage2_finetune\best_coco_AP_epoch_56.pth is removed
+2026/05/06 12:06:56 - mmengine - INFO - The best checkpoint with 0.4715 coco/AP at 64 epoch is saved to best_coco_AP_epoch_64.pth.
+2026/05/06 12:07:06 - mmengine - INFO - Epoch(train)  [65][50/57]  lr: 6.425147e-05  eta: 0:05:14  time: 0.153312  data_time: 0.091891  memory: 832  grad_norm: 0.064863  loss: 0.022918  loss_kpt: 0.022918  acc_pose: 0.820988
+2026/05/06 12:07:07 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:07:15 - mmengine - INFO - Epoch(train)  [66][50/57]  lr: 6.123215e-05  eta: 0:05:04  time: 0.155771  data_time: 0.093647  memory: 832  grad_norm: 0.063977  loss: 0.022699  loss_kpt: 0.022699  acc_pose: 0.848765
+2026/05/06 12:07:15 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:07:19 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:07:19 - mmengine - INFO - Epoch(val) [66][9/9]    coco/AP: 0.462300  coco/AP .5: 1.000000  coco/AP .75: 0.279481  coco/AP (M): -1.000000  coco/AP (L): 0.462300  coco/AR: 0.509091  coco/AR .5: 1.000000  coco/AR .75: 0.393939  coco/AR (M): -1.000000  coco/AR (L): 0.509091  data_time: 0.252959  time: 0.285987
+2026/05/06 12:07:26 - mmengine - INFO - Epoch(train)  [67][50/57]  lr: 5.825632e-05  eta: 0:04:55  time: 0.153900  data_time: 0.093534  memory: 832  grad_norm: 0.064676  loss: 0.022385  loss_kpt: 0.022385  acc_pose: 0.842593
+2026/05/06 12:07:27 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:07:35 - mmengine - INFO - Epoch(train)  [68][50/57]  lr: 5.532722e-05  eta: 0:04:46  time: 0.155895  data_time: 0.093713  memory: 832  grad_norm: 0.065481  loss: 0.022198  loss_kpt: 0.022198  acc_pose: 0.861111
+2026/05/06 12:07:35 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:07:39 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:07:39 - mmengine - INFO - Epoch(val) [68][9/9]    coco/AP: 0.471804  coco/AP .5: 1.000000  coco/AP .75: 0.274236  coco/AP (M): -1.000000  coco/AP (L): 0.471804  coco/AR: 0.518182  coco/AR .5: 1.000000  coco/AR .75: 0.393939  coco/AR (M): -1.000000  coco/AR (L): 0.518182  data_time: 0.259000  time: 0.288226
+2026/05/06 12:07:39 - mmengine - INFO - The previous best checkpoint D:\maomi\guge\runs\pose_cat27\stage2_finetune\best_coco_AP_epoch_64.pth is removed
+2026/05/06 12:07:41 - mmengine - INFO - The best checkpoint with 0.4718 coco/AP at 68 epoch is saved to best_coco_AP_epoch_68.pth.
+2026/05/06 12:07:51 - mmengine - INFO - Epoch(train)  [69][50/57]  lr: 5.244807e-05  eta: 0:04:37  time: 0.157886  data_time: 0.095611  memory: 832  grad_norm: 0.069639  loss: 0.022565  loss_kpt: 0.022565  acc_pose: 0.851852
+2026/05/06 12:07:51 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:07:59 - mmengine - INFO - Epoch(train)  [70][50/57]  lr: 4.962201e-05  eta: 0:04:27  time: 0.155140  data_time: 0.093230  memory: 832  grad_norm: 0.065659  loss: 0.022072  loss_kpt: 0.022072  acc_pose: 0.879630
+2026/05/06 12:08:00 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:08:00 - mmengine - INFO - Saving checkpoint at 70 epochs
+2026/05/06 12:08:05 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:08:05 - mmengine - INFO - Epoch(val) [70][9/9]    coco/AP: 0.463672  coco/AP .5: 1.000000  coco/AP .75: 0.280083  coco/AP (M): -1.000000  coco/AP (L): 0.463672  coco/AR: 0.518182  coco/AR .5: 1.000000  coco/AR .75: 0.424242  coco/AR (M): -1.000000  coco/AR (L): 0.518182  data_time: 0.250838  time: 0.279781
+2026/05/06 12:08:11 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:08:13 - mmengine - INFO - Epoch(train)  [71][50/57]  lr: 4.685213e-05  eta: 0:04:18  time: 0.153103  data_time: 0.092394  memory: 832  grad_norm: 0.065327  loss: 0.022018  loss_kpt: 0.022018  acc_pose: 0.879630
+2026/05/06 12:08:13 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:08:21 - mmengine - INFO - Epoch(train)  [72][50/57]  lr: 4.414146e-05  eta: 0:04:09  time: 0.152932  data_time: 0.092834  memory: 832  grad_norm: 0.066790  loss: 0.022144  loss_kpt: 0.022144  acc_pose: 0.824074
+2026/05/06 12:08:22 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:08:25 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:08:25 - mmengine - INFO - Epoch(val) [72][9/9]    coco/AP: 0.476733  coco/AP .5: 1.000000  coco/AP .75: 0.337731  coco/AP (M): -1.000000  coco/AP (L): 0.476733  coco/AR: 0.524242  coco/AR .5: 1.000000  coco/AR .75: 0.454545  coco/AR (M): -1.000000  coco/AR (L): 0.524242  data_time: 0.251759  time: 0.281682
+2026/05/06 12:08:25 - mmengine - INFO - The previous best checkpoint D:\maomi\guge\runs\pose_cat27\stage2_finetune\best_coco_AP_epoch_68.pth is removed
+2026/05/06 12:08:27 - mmengine - INFO - The best checkpoint with 0.4767 coco/AP at 72 epoch is saved to best_coco_AP_epoch_72.pth.
+2026/05/06 12:08:37 - mmengine - INFO - Epoch(train)  [73][50/57]  lr: 4.149297e-05  eta: 0:04:00  time: 0.155695  data_time: 0.092670  memory: 832  grad_norm: 0.065915  loss: 0.022125  loss_kpt: 0.022125  acc_pose: 0.879630
+2026/05/06 12:08:37 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:08:46 - mmengine - INFO - Epoch(train)  [74][50/57]  lr: 3.890954e-05  eta: 0:03:51  time: 0.155595  data_time: 0.092930  memory: 832  grad_norm: 0.066249  loss: 0.021514  loss_kpt: 0.021514  acc_pose: 0.870370
+2026/05/06 12:08:46 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:08:50 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:08:50 - mmengine - INFO - Epoch(val) [74][9/9]    coco/AP: 0.483827  coco/AP .5: 1.000000  coco/AP .75: 0.297733  coco/AP (M): -1.000000  coco/AP (L): 0.483827  coco/AR: 0.524242  coco/AR .5: 1.000000  coco/AR .75: 0.424242  coco/AR (M): -1.000000  coco/AR (L): 0.524242  data_time: 0.250839  time: 0.284391
+2026/05/06 12:08:50 - mmengine - INFO - The previous best checkpoint D:\maomi\guge\runs\pose_cat27\stage2_finetune\best_coco_AP_epoch_72.pth is removed
+2026/05/06 12:08:51 - mmengine - INFO - The best checkpoint with 0.4838 coco/AP at 74 epoch is saved to best_coco_AP_epoch_74.pth.
+2026/05/06 12:09:01 - mmengine - INFO - Epoch(train)  [75][50/57]  lr: 3.639401e-05  eta: 0:03:42  time: 0.153600  data_time: 0.091917  memory: 832  grad_norm: 0.067299  loss: 0.021824  loss_kpt: 0.021824  acc_pose: 0.895062
+2026/05/06 12:09:02 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:09:10 - mmengine - INFO - Epoch(train)  [76][50/57]  lr: 3.394912e-05  eta: 0:03:33  time: 0.152772  data_time: 0.092426  memory: 832  grad_norm: 0.066484  loss: 0.021693  loss_kpt: 0.021693  acc_pose: 0.888889
+2026/05/06 12:09:10 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:09:14 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:09:14 - mmengine - INFO - Epoch(val) [76][9/9]    coco/AP: 0.482734  coco/AP .5: 1.000000  coco/AP .75: 0.240721  coco/AP (M): -1.000000  coco/AP (L): 0.482734  coco/AR: 0.521212  coco/AR .5: 1.000000  coco/AR .75: 0.363636  coco/AR (M): -1.000000  coco/AR (L): 0.521212  data_time: 0.250653  time: 0.282581
+2026/05/06 12:09:21 - mmengine - INFO - Epoch(train)  [77][50/57]  lr: 3.157756e-05  eta: 0:03:23  time: 0.153828  data_time: 0.091742  memory: 832  grad_norm: 0.066981  loss: 0.021439  loss_kpt: 0.021439  acc_pose: 0.935185
+2026/05/06 12:09:22 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:09:30 - mmengine - INFO - Epoch(train)  [78][50/57]  lr: 2.928190e-05  eta: 0:03:14  time: 0.153072  data_time: 0.092628  memory: 832  grad_norm: 0.069377  loss: 0.021596  loss_kpt: 0.021596  acc_pose: 0.861111
+2026/05/06 12:09:30 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:09:34 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:09:34 - mmengine - INFO - Epoch(val) [78][9/9]    coco/AP: 0.488379  coco/AP .5: 1.000000  coco/AP .75: 0.228821  coco/AP (M): -1.000000  coco/AP (L): 0.488379  coco/AR: 0.530303  coco/AR .5: 1.000000  coco/AR .75: 0.363636  coco/AR (M): -1.000000  coco/AR (L): 0.530303  data_time: 0.249781  time: 0.281055
+2026/05/06 12:09:34 - mmengine - INFO - The previous best checkpoint D:\maomi\guge\runs\pose_cat27\stage2_finetune\best_coco_AP_epoch_74.pth is removed
+2026/05/06 12:09:35 - mmengine - INFO - The best checkpoint with 0.4884 coco/AP at 78 epoch is saved to best_coco_AP_epoch_78.pth.
+2026/05/06 12:09:45 - mmengine - INFO - Epoch(train)  [79][50/57]  lr: 2.706467e-05  eta: 0:03:05  time: 0.153964  data_time: 0.092386  memory: 832  grad_norm: 0.065715  loss: 0.021397  loss_kpt: 0.021397  acc_pose: 0.870370
+2026/05/06 12:09:46 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:09:54 - mmengine - INFO - Epoch(train)  [80][50/57]  lr: 2.492829e-05  eta: 0:02:56  time: 0.153077  data_time: 0.092736  memory: 832  grad_norm: 0.064599  loss: 0.021523  loss_kpt: 0.021523  acc_pose: 0.737654
+2026/05/06 12:09:54 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:09:54 - mmengine - INFO - Saving checkpoint at 80 epochs
+2026/05/06 12:10:00 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:10:00 - mmengine - INFO - Epoch(val) [80][9/9]    coco/AP: 0.492069  coco/AP .5: 1.000000  coco/AP .75: 0.336452  coco/AP (M): -1.000000  coco/AP (L): 0.492069  coco/AR: 0.530303  coco/AR .5: 1.000000  coco/AR .75: 0.454545  coco/AR (M): -1.000000  coco/AR (L): 0.530303  data_time: 0.252191  time: 0.287968
+2026/05/06 12:10:00 - mmengine - INFO - The previous best checkpoint D:\maomi\guge\runs\pose_cat27\stage2_finetune\best_coco_AP_epoch_78.pth is removed
+2026/05/06 12:10:02 - mmengine - INFO - The best checkpoint with 0.4921 coco/AP at 80 epoch is saved to best_coco_AP_epoch_80.pth.
+2026/05/06 12:10:12 - mmengine - INFO - Epoch(train)  [81][50/57]  lr: 2.287509e-05  eta: 0:02:48  time: 0.158128  data_time: 0.094596  memory: 832  grad_norm: 0.066672  loss: 0.021833  loss_kpt: 0.021833  acc_pose: 0.830247
+2026/05/06 12:10:12 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:10:20 - mmengine - INFO - Epoch(train)  [82][50/57]  lr: 2.090732e-05  eta: 0:02:39  time: 0.157923  data_time: 0.095733  memory: 832  grad_norm: 0.066919  loss: 0.021676  loss_kpt: 0.021676  acc_pose: 0.682099
+2026/05/06 12:10:21 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:10:25 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:10:25 - mmengine - INFO - Epoch(val) [82][9/9]    coco/AP: 0.491178  coco/AP .5: 1.000000  coco/AP .75: 0.350634  coco/AP (M): -1.000000  coco/AP (L): 0.491178  coco/AR: 0.530303  coco/AR .5: 1.000000  coco/AR .75: 0.454545  coco/AR (M): -1.000000  coco/AR (L): 0.530303  data_time: 0.262335  time: 0.295870
+2026/05/06 12:10:33 - mmengine - INFO - Epoch(train)  [83][50/57]  lr: 1.902713e-05  eta: 0:02:30  time: 0.174458  data_time: 0.105328  memory: 832  grad_norm: 0.065708  loss: 0.021406  loss_kpt: 0.021406  acc_pose: 0.703704
+2026/05/06 12:10:34 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:10:43 - mmengine - INFO - Epoch(train)  [84][50/57]  lr: 1.723657e-05  eta: 0:02:21  time: 0.175112  data_time: 0.107587  memory: 832  grad_norm: 0.065542  loss: 0.021275  loss_kpt: 0.021275  acc_pose: 0.969136
+2026/05/06 12:10:43 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:10:48 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:10:48 - mmengine - INFO - Epoch(val) [84][9/9]    coco/AP: 0.494057  coco/AP .5: 0.957696  coco/AP .75: 0.310595  coco/AP (M): -1.000000  coco/AP (L): 0.494057  coco/AR: 0.533333  coco/AR .5: 0.969697  coco/AR .75: 0.424242  coco/AR (M): -1.000000  coco/AR (L): 0.533333  data_time: 0.349149  time: 0.382001
+2026/05/06 12:10:48 - mmengine - INFO - The previous best checkpoint D:\maomi\guge\runs\pose_cat27\stage2_finetune\best_coco_AP_epoch_80.pth is removed
+2026/05/06 12:10:50 - mmengine - INFO - The best checkpoint with 0.4941 coco/AP at 84 epoch is saved to best_coco_AP_epoch_84.pth.
+2026/05/06 12:11:03 - mmengine - INFO - Epoch(train)  [85][50/57]  lr: 1.553761e-05  eta: 0:02:13  time: 0.188836  data_time: 0.124054  memory: 832  grad_norm: 0.065979  loss: 0.021329  loss_kpt: 0.021329  acc_pose: 0.790123
+2026/05/06 12:11:03 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:11:13 - mmengine - INFO - Epoch(train)  [86][50/57]  lr: 1.393210e-05  eta: 0:02:04  time: 0.183213  data_time: 0.110525  memory: 832  grad_norm: 0.064761  loss: 0.020834  loss_kpt: 0.020834  acc_pose: 0.916667
+2026/05/06 12:11:13 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:11:17 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:11:17 - mmengine - INFO - Epoch(val) [86][9/9]    coco/AP: 0.490616  coco/AP .5: 1.000000  coco/AP .75: 0.353104  coco/AP (M): -1.000000  coco/AP (L): 0.490616  coco/AR: 0.530303  coco/AR .5: 1.000000  coco/AR .75: 0.454545  coco/AR (M): -1.000000  coco/AR (L): 0.530303  data_time: 0.279615  time: 0.307586
+2026/05/06 12:11:26 - mmengine - INFO - Epoch(train)  [87][50/57]  lr: 1.242180e-05  eta: 0:01:55  time: 0.176880  data_time: 0.102514  memory: 832  grad_norm: 0.068077  loss: 0.021367  loss_kpt: 0.021367  acc_pose: 0.839506
+2026/05/06 12:11:27 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:11:36 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:11:37 - mmengine - INFO - Epoch(train)  [88][50/57]  lr: 1.100835e-05  eta: 0:01:47  time: 0.187294  data_time: 0.110344  memory: 832  grad_norm: 0.067936  loss: 0.021459  loss_kpt: 0.021459  acc_pose: 0.907407
+2026/05/06 12:11:37 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:11:41 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:11:41 - mmengine - INFO - Epoch(val) [88][9/9]    coco/AP: 0.491472  coco/AP .5: 1.000000  coco/AP .75: 0.356818  coco/AP (M): -1.000000  coco/AP (L): 0.491472  coco/AR: 0.530303  coco/AR .5: 1.000000  coco/AR .75: 0.454545  coco/AR (M): -1.000000  coco/AR (L): 0.530303  data_time: 0.277543  time: 0.310261
+2026/05/06 12:11:50 - mmengine - INFO - Epoch(train)  [89][50/57]  lr: 9.693314e-06  eta: 0:01:38  time: 0.179099  data_time: 0.106601  memory: 832  grad_norm: 0.069251  loss: 0.021652  loss_kpt: 0.021652  acc_pose: 0.833333
+2026/05/06 12:11:51 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:12:00 - mmengine - INFO - Epoch(train)  [90][50/57]  lr: 8.478118e-06  eta: 0:01:29  time: 0.177948  data_time: 0.103443  memory: 832  grad_norm: 0.065294  loss: 0.021130  loss_kpt: 0.021130  acc_pose: 0.885802
+2026/05/06 12:12:01 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:12:01 - mmengine - INFO - Saving checkpoint at 90 epochs
+2026/05/06 12:12:09 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:12:09 - mmengine - INFO - Epoch(val) [90][9/9]    coco/AP: 0.477716  coco/AP .5: 1.000000  coco/AP .75: 0.323208  coco/AP (M): -1.000000  coco/AP (L): 0.477716  coco/AR: 0.518182  coco/AR .5: 1.000000  coco/AR .75: 0.424242  coco/AR (M): -1.000000  coco/AR (L): 0.518182  data_time: 0.349956  time: 0.382344
+2026/05/06 12:12:19 - mmengine - INFO - Epoch(train)  [91][50/57]  lr: 7.364093e-06  eta: 0:01:20  time: 0.186865  data_time: 0.112470  memory: 832  grad_norm: 0.068122  loss: 0.021295  loss_kpt: 0.021295  acc_pose: 0.916667
+2026/05/06 12:12:19 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:12:29 - mmengine - INFO - Epoch(train)  [92][50/57]  lr: 6.352458e-06  eta: 0:01:11  time: 0.177699  data_time: 0.107185  memory: 832  grad_norm: 0.067179  loss: 0.021426  loss_kpt: 0.021426  acc_pose: 0.759259
+2026/05/06 12:12:29 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:12:33 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:12:33 - mmengine - INFO - Epoch(val) [92][9/9]    coco/AP: 0.501945  coco/AP .5: 1.000000  coco/AP .75: 0.357398  coco/AP (M): -1.000000  coco/AP (L): 0.501945  coco/AR: 0.536364  coco/AR .5: 1.000000  coco/AR .75: 0.454545  coco/AR (M): -1.000000  coco/AR (L): 0.536364  data_time: 0.279757  time: 0.312708
+2026/05/06 12:12:33 - mmengine - INFO - The previous best checkpoint D:\maomi\guge\runs\pose_cat27\stage2_finetune\best_coco_AP_epoch_84.pth is removed
+2026/05/06 12:12:37 - mmengine - INFO - The best checkpoint with 0.5019 coco/AP at 92 epoch is saved to best_coco_AP_epoch_92.pth.
+2026/05/06 12:12:49 - mmengine - INFO - Epoch(train)  [93][50/57]  lr: 5.444318e-06  eta: 0:01:03  time: 0.168869  data_time: 0.104898  memory: 832  grad_norm: 0.068662  loss: 0.021358  loss_kpt: 0.021358  acc_pose: 0.808642
+2026/05/06 12:12:50 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:12:58 - mmengine - INFO - Epoch(train)  [94][50/57]  lr: 4.640667e-06  eta: 0:00:54  time: 0.165414  data_time: 0.104680  memory: 832  grad_norm: 0.067668  loss: 0.021198  loss_kpt: 0.021198  acc_pose: 0.941358
+2026/05/06 12:12:59 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:13:03 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:13:03 - mmengine - INFO - Epoch(val) [94][9/9]    coco/AP: 0.477767  coco/AP .5: 1.000000  coco/AP .75: 0.298436  coco/AP (M): -1.000000  coco/AP (L): 0.477767  coco/AR: 0.521212  coco/AR .5: 1.000000  coco/AR .75: 0.424242  coco/AR (M): -1.000000  coco/AR (L): 0.521212  data_time: 0.275201  time: 0.305481
+2026/05/06 12:13:11 - mmengine - INFO - Epoch(train)  [95][50/57]  lr: 3.942383e-06  eta: 0:00:45  time: 0.164968  data_time: 0.101801  memory: 832  grad_norm: 0.068040  loss: 0.021324  loss_kpt: 0.021324  acc_pose: 0.962963
+2026/05/06 12:13:12 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:13:20 - mmengine - INFO - Epoch(train)  [96][50/57]  lr: 3.350231e-06  eta: 0:00:36  time: 0.162290  data_time: 0.102778  memory: 832  grad_norm: 0.067415  loss: 0.021108  loss_kpt: 0.021108  acc_pose: 0.901235
+2026/05/06 12:13:21 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:13:25 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:13:25 - mmengine - INFO - Epoch(val) [96][9/9]    coco/AP: 0.497144  coco/AP .5: 1.000000  coco/AP .75: 0.284635  coco/AP (M): -1.000000  coco/AP (L): 0.497144  coco/AR: 0.533333  coco/AR .5: 1.000000  coco/AR .75: 0.393939  coco/AR (M): -1.000000  coco/AR (L): 0.533333  data_time: 0.275915  time: 0.306081
+2026/05/06 12:13:33 - mmengine - INFO - Epoch(train)  [97][50/57]  lr: 2.864857e-06  eta: 0:00:27  time: 0.164767  data_time: 0.104192  memory: 832  grad_norm: 0.068548  loss: 0.021218  loss_kpt: 0.021218  acc_pose: 0.824074
+2026/05/06 12:13:33 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:13:42 - mmengine - INFO - Epoch(train)  [98][50/57]  lr: 2.486793e-06  eta: 0:00:18  time: 0.162845  data_time: 0.102511  memory: 832  grad_norm: 0.067486  loss: 0.021223  loss_kpt: 0.021223  acc_pose: 0.783951
+2026/05/06 12:13:43 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:13:47 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:13:47 - mmengine - INFO - Epoch(val) [98][9/9]    coco/AP: 0.484998  coco/AP .5: 1.000000  coco/AP .75: 0.344538  coco/AP (M): -1.000000  coco/AP (L): 0.484998  coco/AR: 0.521212  coco/AR .5: 1.000000  coco/AR .75: 0.454545  coco/AR (M): -1.000000  coco/AR (L): 0.521212  data_time: 0.277441  time: 0.303855
+2026/05/06 12:13:55 - mmengine - INFO - Epoch(train)  [99][50/57]  lr: 2.216451e-06  eta: 0:00:09  time: 0.163440  data_time: 0.103275  memory: 832  grad_norm: 0.065538  loss: 0.020929  loss_kpt: 0.020929  acc_pose: 0.885802
+2026/05/06 12:13:55 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:14:04 - mmengine - INFO - Epoch(train) [100][50/57]  lr: 2.054128e-06  eta: 0:00:01  time: 0.165563  data_time: 0.102282  memory: 832  grad_norm: 0.066621  loss: 0.021277  loss_kpt: 0.021277  acc_pose: 0.962963
+2026/05/06 12:14:04 - mmengine - INFO - Exp name: cat_pose_stage2_20260506_115225
+2026/05/06 12:14:05 - mmengine - INFO - Saving checkpoint at 100 epochs
+2026/05/06 12:14:13 - mmengine - INFO - Evaluating CocoMetric...
+2026/05/06 12:14:13 - mmengine - INFO - Epoch(val) [100][9/9]    coco/AP: 0.507189  coco/AP .5: 1.000000  coco/AP .75: 0.367868  coco/AP (M): -1.000000  coco/AP (L): 0.507189  coco/AR: 0.539394  coco/AR .5: 1.000000  coco/AR .75: 0.454545  coco/AR (M): -1.000000  coco/AR (L): 0.539394  data_time: 0.357568  time: 0.402953
+2026/05/06 12:14:13 - mmengine - INFO - The previous best checkpoint D:\maomi\guge\runs\pose_cat27\stage2_finetune\best_coco_AP_epoch_92.pth is removed
+2026/05/06 12:14:17 - mmengine - INFO - The best checkpoint with 0.5072 coco/AP at 100 epoch is saved to best_coco_AP_epoch_100.pth.

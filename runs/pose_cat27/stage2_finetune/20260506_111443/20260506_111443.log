@@ -1,0 +1,3339 @@
+2026/05/06 11:14:45 - mmengine - INFO - 
+------------------------------------------------------------
+System environment:
+    sys.platform: win32
+    Python: 3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]
+    CUDA available: True
+    MUSA available: False
+    numpy_random_seed: 21
+    GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU
+    CUDA_HOME: D:\python\cude
+    MSVC: 用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.42.34433 版
+    GCC: n/a
+    PyTorch: 2.1.2+cu121
+    PyTorch compiling details: PyTorch built with:
+  - C++ Version: 199711
+  - MSVC 192930151
+  - Intel(R) Math Kernel Library Version 2020.0.2 Product Build 20200624 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v3.1.1 (Git Hash 64f6bcbcbab628e96f33a62c3e975f8535a7bde4)
+  - OpenMP 2019
+  - LAPACK is enabled (usually provided by MKL)
+  - CPU capability usage: AVX2
+  - CUDA Runtime 12.1
+  - NVCC architecture flags: -gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_61,code=sm_61;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90
+  - CuDNN 8.8.1  (built against CUDA 12.0)
+  - Magma 2.5.4
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=12.1, CUDNN_VERSION=8.8.1, CXX_COMPILER=C:/actions-runner/_work/pytorch/pytorch/builder/windows/tmp_bin/sccache-cl.exe, CXX_FLAGS=/DWIN32 /D_WINDOWS /GR /EHsc /bigobj /FS -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOCUPTI -DLIBKINETO_NOROCTRACER -DUSE_FBGEMM -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE /utf-8 /wd4624 /wd4068 /wd4067 /wd4267 /wd4661 /wd4717 /wd4244 /wd4804 /wd4273, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, PERF_WITH_AVX512=1, TORCH_DISABLE_GPU_ASSERTS=OFF, TORCH_VERSION=2.1.2, USE_CUDA=ON, USE_CUDNN=ON, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=OFF, USE_NNPACK=OFF, USE_OPENMP=ON, USE_ROCM=OFF, 
+
+    TorchVision: 0.16.2+cu121
+    OpenCV: 4.10.0
+    MMEngine: 0.10.5
+
+Runtime environment:
+    cudnn_benchmark: False
+    mp_cfg: {'mp_start_method': 'fork', 'opencv_num_threads': 0}
+    dist_cfg: {'backend': 'nccl'}
+    seed: 21
+    Distributed launcher: none
+    Distributed training: False
+    GPU number: 1
+------------------------------------------------------------
+
+2026/05/06 11:14:46 - mmengine - INFO - Config:
+auto_scale_lr = dict(base_batch_size=512)
+backend_args = dict(backend='local')
+base_lr = 0.004
+codec = dict(
+    _scope_='mmpose',
+    input_size=(
+        256,
+        256,
+    ),
+    normalize=False,
+    sigma=(
+        5.66,
+        5.66,
+    ),
+    simcc_split_ratio=2.0,
+    type='SimCCLabel',
+    use_dark=False)
+custom_hooks = []
+custom_imports = dict(
+    allow_failed_imports=False, imports=[
+        'mmpose',
+    ])
+data_mode = 'topdown'
+data_root = 'data/ap10k/'
+dataset_type = 'AP10KDataset'
+default_hooks = dict(
+    badcase=dict(
+        _scope_='mmpose',
+        badcase_thr=5,
+        enable=False,
+        metric_type='loss',
+        out_dir='badcase',
+        type='BadCaseAnalysisHook'),
+    checkpoint=dict(
+        _scope_='mmpose',
+        interval=10,
+        max_keep_ckpts=2,
+        rule='greater',
+        save_best='coco/AP',
+        type='CheckpointHook'),
+    logger=dict(_scope_='mmpose', interval=50, type='LoggerHook'),
+    param_scheduler=dict(_scope_='mmpose', type='ParamSchedulerHook'),
+    sampler_seed=dict(_scope_='mmpose', type='DistSamplerSeedHook'),
+    timer=dict(_scope_='mmpose', type='IterTimerHook'),
+    visualization=dict(
+        _scope_='mmpose', enable=False, type='PoseVisualizationHook'))
+default_scope = 'mmpose'
+env_cfg = dict(
+    cudnn_benchmark=False,
+    dist_cfg=dict(backend='nccl'),
+    mp_cfg=dict(mp_start_method='fork', opencv_num_threads=0))
+load_from = 'runs/pose_cat27/stage1_freeze/best_coco_AP_epoch_16.pth'
+log_level = 'INFO'
+log_processor = dict(
+    _scope_='mmpose',
+    by_epoch=True,
+    num_digits=6,
+    type='LogProcessor',
+    window_size=50)
+max_epochs = 100
+metainfo = dict(
+    dataset_name='cat_pose_27',
+    joint_weights=[
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+    ],
+    keypoint_info=dict({
+        0:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=0, name='nose', type=''),
+        1:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=1, name='upper_jaw', type=''),
+        10:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=10, name='left_earend', type=''),
+        11:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=11, name='back_base', type=''),
+        12:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=12, name='back_middle', type=''),
+        13:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=13, name='tail_base', type=''),
+        14:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=14, name='tail_end', type=''),
+        15:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=15, name='front_left_thai', type=''),
+        16:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=16, name='front_left_knee', type=''),
+        17:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=17, name='front_left_paw', type=''),
+        18:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=18, name='front_right_thai', type=''),
+        19:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=19, name='front_right_knee', type=''),
+        2:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=2, name='lower_jaw', type=''),
+        20:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=20, name='front_right_paw', type=''),
+        21:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=21, name='back_left_paw', type=''),
+        22:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=22, name='back_left_thai', type=''),
+        23:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=23, name='back_left_knee', type=''),
+        24:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=24, name='back_right_thai', type=''),
+        25:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=25, name='back_right_knee', type=''),
+        26:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=26, name='back_right_paw', type=''),
+        3:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=3, name='mouth_end_right', type=''),
+        4:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=4, name='mouth_end_left', type=''),
+        5:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=5, name='right_eye', type=''),
+        6:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=6, name='right_earbase', type=''),
+        7:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=7, name='right_earend', type=''),
+        8:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=8, name='left_eye', type=''),
+        9:
+        dict(color=[
+            255,
+            128,
+            0,
+        ], id=9, name='left_earbase', type='')
+    }),
+    sigmas=[
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+    ],
+    skeleton_info=dict({
+        0:
+        dict(color=[
+            0,
+            255,
+            0,
+        ], id=0, link=(
+            'nose',
+            'upper_jaw',
+        )),
+        1:
+        dict(color=[
+            0,
+            255,
+            0,
+        ], id=1, link=(
+            'upper_jaw',
+            'lower_jaw',
+        )),
+        10:
+        dict(color=[
+            0,
+            255,
+            0,
+        ], id=10, link=(
+            'nose',
+            'back_base',
+        )),
+        11:
+        dict(color=[
+            0,
+            255,
+            0,
+        ], id=11, link=(
+            'back_base',
+            'back_middle',
+        )),
+        12:
+        dict(color=[
+            0,
+            255,
+            0,
+        ], id=12, link=(
+            'back_middle',
+            'tail_base',
+        )),
+        13:
+        dict(color=[
+            0,
+            255,
+            0,
+        ], id=13, link=(
+            'tail_base',
+            'tail_end',
+        )),
+        14:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ],
+            id=14,
+            link=(
+                'back_base',
+                'front_left_thai',
+            )),
+        15:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ],
+            id=15,
+            link=(
+                'front_left_thai',
+                'front_left_knee',
+            )),
+        16:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ],
+            id=16,
+            link=(
+                'front_left_knee',
+                'front_left_paw',
+            )),
+        17:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ],
+            id=17,
+            link=(
+                'back_base',
+                'front_right_thai',
+            )),
+        18:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ],
+            id=18,
+            link=(
+                'front_right_thai',
+                'front_right_knee',
+            )),
+        19:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ],
+            id=19,
+            link=(
+                'front_right_knee',
+                'front_right_paw',
+            )),
+        2:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ], id=2, link=(
+                'upper_jaw',
+                'mouth_end_right',
+            )),
+        20:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ],
+            id=20,
+            link=(
+                'back_middle',
+                'back_left_thai',
+            )),
+        21:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ],
+            id=21,
+            link=(
+                'back_left_thai',
+                'back_left_knee',
+            )),
+        22:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ],
+            id=22,
+            link=(
+                'back_left_knee',
+                'back_left_paw',
+            )),
+        23:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ],
+            id=23,
+            link=(
+                'back_middle',
+                'back_right_thai',
+            )),
+        24:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ],
+            id=24,
+            link=(
+                'back_right_thai',
+                'back_right_knee',
+            )),
+        25:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ],
+            id=25,
+            link=(
+                'back_right_knee',
+                'back_right_paw',
+            )),
+        3:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ], id=3, link=(
+                'upper_jaw',
+                'mouth_end_left',
+            )),
+        4:
+        dict(color=[
+            0,
+            255,
+            0,
+        ], id=4, link=(
+            'nose',
+            'right_eye',
+        )),
+        5:
+        dict(color=[
+            0,
+            255,
+            0,
+        ], id=5, link=(
+            'nose',
+            'left_eye',
+        )),
+        6:
+        dict(color=[
+            0,
+            255,
+            0,
+        ], id=6, link=(
+            'right_eye',
+            'right_earbase',
+        )),
+        7:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ],
+            id=7,
+            link=(
+                'right_earbase',
+                'right_earend',
+            )),
+        8:
+        dict(color=[
+            0,
+            255,
+            0,
+        ], id=8, link=(
+            'left_eye',
+            'left_earbase',
+        )),
+        9:
+        dict(
+            color=[
+                0,
+                255,
+                0,
+            ], id=9, link=(
+                'left_earbase',
+                'left_earend',
+            ))
+    }))
+model = dict(
+    _scope_='mmpose',
+    backbone=dict(
+        _scope_='mmdet',
+        act_cfg=dict(type='SiLU'),
+        arch='P5',
+        channel_attention=True,
+        deepen_factor=0.67,
+        expand_ratio=0.5,
+        init_cfg=dict(
+            checkpoint=
+            'https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth',
+            prefix='backbone.',
+            type='Pretrained'),
+        norm_cfg=dict(type='SyncBN'),
+        out_indices=(4, ),
+        type='CSPNeXt',
+        widen_factor=0.75),
+    data_preprocessor=dict(
+        bgr_to_rgb=True,
+        mean=[
+            123.675,
+            116.28,
+            103.53,
+        ],
+        std=[
+            58.395,
+            57.12,
+            57.375,
+        ],
+        type='PoseDataPreprocessor'),
+    head=dict(
+        decoder=dict(
+            input_size=(
+                256,
+                256,
+            ),
+            normalize=False,
+            sigma=(
+                5.66,
+                5.66,
+            ),
+            simcc_split_ratio=2.0,
+            type='SimCCLabel',
+            use_dark=False),
+        final_layer_kernel_size=7,
+        gau_cfg=dict(
+            act_fn='SiLU',
+            drop_path=0.0,
+            dropout_rate=0.0,
+            expansion_factor=2,
+            hidden_dims=256,
+            pos_enc=False,
+            s=128,
+            use_rel_bias=False),
+        in_channels=768,
+        in_featuremap_size=(
+            8,
+            8,
+        ),
+        input_size=(
+            256,
+            256,
+        ),
+        loss=dict(
+            beta=10.0,
+            label_softmax=True,
+            type='KLDiscretLoss',
+            use_target_weight=True),
+        out_channels=27,
+        simcc_split_ratio=2.0,
+        type='RTMCCHead'),
+    test_cfg=dict(flip_test=False),
+    type='TopdownPoseEstimator')
+num_keypoints = 27
+optim_wrapper = dict(
+    _scope_='mmpose',
+    clip_grad=dict(max_norm=1.0, norm_type=2),
+    optimizer=dict(lr=0.0002, type='AdamW', weight_decay=0.0005),
+    paramwise_cfg=None,
+    type='OptimWrapper')
+param_scheduler = [
+    dict(begin=0, by_epoch=True, end=5, start_factor=1e-05, type='LinearLR'),
+    dict(
+        T_max=95,
+        begin=5,
+        by_epoch=True,
+        end=100,
+        eta_min=2.0000000000000003e-06,
+        type='CosineAnnealingLR'),
+]
+randomness = dict(seed=21)
+resume = False
+stage2_num_epochs = 30
+test_cfg = dict()
+test_dataloader = dict(
+    batch_size=16,
+    dataset=dict(
+        _scope_='mmpose',
+        ann_file='D:/maomi/guge/data/annotations/cat_keypoints_val.json',
+        data_mode='topdown',
+        data_prefix=dict(img='val/images/'),
+        data_root='data/splits',
+        metainfo=dict(
+            dataset_name='cat_pose_27',
+            joint_weights=[
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+            ],
+            keypoint_info=dict({
+                0:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=0, name='nose', type=''),
+                1:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=1, name='upper_jaw', type=''),
+                10:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=10, name='left_earend', type=''),
+                11:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=11, name='back_base', type=''),
+                12:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=12, name='back_middle', type=''),
+                13:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=13, name='tail_base', type=''),
+                14:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=14, name='tail_end', type=''),
+                15:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=15,
+                    name='front_left_thai',
+                    type=''),
+                16:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=16,
+                    name='front_left_knee',
+                    type=''),
+                17:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=17,
+                    name='front_left_paw',
+                    type=''),
+                18:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=18,
+                    name='front_right_thai',
+                    type=''),
+                19:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=19,
+                    name='front_right_knee',
+                    type=''),
+                2:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=2, name='lower_jaw', type=''),
+                20:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=20,
+                    name='front_right_paw',
+                    type=''),
+                21:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=21,
+                    name='back_left_paw',
+                    type=''),
+                22:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=22,
+                    name='back_left_thai',
+                    type=''),
+                23:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=23,
+                    name='back_left_knee',
+                    type=''),
+                24:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=24,
+                    name='back_right_thai',
+                    type=''),
+                25:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=25,
+                    name='back_right_knee',
+                    type=''),
+                26:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=26,
+                    name='back_right_paw',
+                    type=''),
+                3:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=3,
+                    name='mouth_end_right',
+                    type=''),
+                4:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=4,
+                    name='mouth_end_left',
+                    type=''),
+                5:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=5, name='right_eye', type=''),
+                6:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=6, name='right_earbase', type=''),
+                7:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=7, name='right_earend', type=''),
+                8:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=8, name='left_eye', type=''),
+                9:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=9, name='left_earbase', type='')
+            }),
+            sigmas=[
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+            ],
+            skeleton_info=dict({
+                0:
+                dict(color=[
+                    0,
+                    255,
+                    0,
+                ], id=0, link=(
+                    'nose',
+                    'upper_jaw',
+                )),
+                1:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=1,
+                    link=(
+                        'upper_jaw',
+                        'lower_jaw',
+                    )),
+                10:
+                dict(color=[
+                    0,
+                    255,
+                    0,
+                ], id=10, link=(
+                    'nose',
+                    'back_base',
+                )),
+                11:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=11,
+                    link=(
+                        'back_base',
+                        'back_middle',
+                    )),
+                12:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=12,
+                    link=(
+                        'back_middle',
+                        'tail_base',
+                    )),
+                13:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=13,
+                    link=(
+                        'tail_base',
+                        'tail_end',
+                    )),
+                14:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=14,
+                    link=(
+                        'back_base',
+                        'front_left_thai',
+                    )),
+                15:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=15,
+                    link=(
+                        'front_left_thai',
+                        'front_left_knee',
+                    )),
+                16:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=16,
+                    link=(
+                        'front_left_knee',
+                        'front_left_paw',
+                    )),
+                17:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=17,
+                    link=(
+                        'back_base',
+                        'front_right_thai',
+                    )),
+                18:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=18,
+                    link=(
+                        'front_right_thai',
+                        'front_right_knee',
+                    )),
+                19:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=19,
+                    link=(
+                        'front_right_knee',
+                        'front_right_paw',
+                    )),
+                2:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=2,
+                    link=(
+                        'upper_jaw',
+                        'mouth_end_right',
+                    )),
+                20:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=20,
+                    link=(
+                        'back_middle',
+                        'back_left_thai',
+                    )),
+                21:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=21,
+                    link=(
+                        'back_left_thai',
+                        'back_left_knee',
+                    )),
+                22:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=22,
+                    link=(
+                        'back_left_knee',
+                        'back_left_paw',
+                    )),
+                23:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=23,
+                    link=(
+                        'back_middle',
+                        'back_right_thai',
+                    )),
+                24:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=24,
+                    link=(
+                        'back_right_thai',
+                        'back_right_knee',
+                    )),
+                25:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=25,
+                    link=(
+                        'back_right_knee',
+                        'back_right_paw',
+                    )),
+                3:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=3,
+                    link=(
+                        'upper_jaw',
+                        'mouth_end_left',
+                    )),
+                4:
+                dict(color=[
+                    0,
+                    255,
+                    0,
+                ], id=4, link=(
+                    'nose',
+                    'right_eye',
+                )),
+                5:
+                dict(color=[
+                    0,
+                    255,
+                    0,
+                ], id=5, link=(
+                    'nose',
+                    'left_eye',
+                )),
+                6:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=6,
+                    link=(
+                        'right_eye',
+                        'right_earbase',
+                    )),
+                7:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=7,
+                    link=(
+                        'right_earbase',
+                        'right_earend',
+                    )),
+                8:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=8,
+                    link=(
+                        'left_eye',
+                        'left_earbase',
+                    )),
+                9:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=9,
+                    link=(
+                        'left_earbase',
+                        'left_earend',
+                    ))
+            })),
+        pipeline=[
+            dict(type='LoadImage'),
+            dict(type='GetBBoxCenterScale'),
+            dict(input_size=(
+                256,
+                256,
+            ), type='TopdownAffine'),
+            dict(type='PackPoseInputs'),
+        ],
+        test_mode=True,
+        type='CocoDataset'),
+    drop_last=False,
+    num_workers=10,
+    persistent_workers=True,
+    sampler=dict(
+        _scope_='mmpose', round_up=False, shuffle=False,
+        type='DefaultSampler'))
+test_evaluator = dict(
+    _scope_='mmpose',
+    ann_file='D:/maomi/guge/data/annotations/cat_keypoints_val.json',
+    type='CocoMetric')
+train_cfg = dict(by_epoch=True, max_epochs=100, val_interval=2)
+train_dataloader = dict(
+    batch_size=16,
+    dataset=dict(
+        _scope_='mmpose',
+        ann_file='D:/maomi/guge/data/annotations/cat_keypoints_train.json',
+        data_mode='topdown',
+        data_prefix=dict(img='train/images/'),
+        data_root='data/splits',
+        metainfo=dict(
+            dataset_name='cat_pose_27',
+            joint_weights=[
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+            ],
+            keypoint_info=dict({
+                0:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=0, name='nose', type=''),
+                1:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=1, name='upper_jaw', type=''),
+                10:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=10, name='left_earend', type=''),
+                11:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=11, name='back_base', type=''),
+                12:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=12, name='back_middle', type=''),
+                13:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=13, name='tail_base', type=''),
+                14:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=14, name='tail_end', type=''),
+                15:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=15,
+                    name='front_left_thai',
+                    type=''),
+                16:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=16,
+                    name='front_left_knee',
+                    type=''),
+                17:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=17,
+                    name='front_left_paw',
+                    type=''),
+                18:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=18,
+                    name='front_right_thai',
+                    type=''),
+                19:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=19,
+                    name='front_right_knee',
+                    type=''),
+                2:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=2, name='lower_jaw', type=''),
+                20:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=20,
+                    name='front_right_paw',
+                    type=''),
+                21:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=21,
+                    name='back_left_paw',
+                    type=''),
+                22:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=22,
+                    name='back_left_thai',
+                    type=''),
+                23:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=23,
+                    name='back_left_knee',
+                    type=''),
+                24:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=24,
+                    name='back_right_thai',
+                    type=''),
+                25:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=25,
+                    name='back_right_knee',
+                    type=''),
+                26:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=26,
+                    name='back_right_paw',
+                    type=''),
+                3:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=3,
+                    name='mouth_end_right',
+                    type=''),
+                4:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=4,
+                    name='mouth_end_left',
+                    type=''),
+                5:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=5, name='right_eye', type=''),
+                6:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=6, name='right_earbase', type=''),
+                7:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=7, name='right_earend', type=''),
+                8:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=8, name='left_eye', type=''),
+                9:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=9, name='left_earbase', type='')
+            }),
+            sigmas=[
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+            ],
+            skeleton_info=dict({
+                0:
+                dict(color=[
+                    0,
+                    255,
+                    0,
+                ], id=0, link=(
+                    'nose',
+                    'upper_jaw',
+                )),
+                1:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=1,
+                    link=(
+                        'upper_jaw',
+                        'lower_jaw',
+                    )),
+                10:
+                dict(color=[
+                    0,
+                    255,
+                    0,
+                ], id=10, link=(
+                    'nose',
+                    'back_base',
+                )),
+                11:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=11,
+                    link=(
+                        'back_base',
+                        'back_middle',
+                    )),
+                12:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=12,
+                    link=(
+                        'back_middle',
+                        'tail_base',
+                    )),
+                13:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=13,
+                    link=(
+                        'tail_base',
+                        'tail_end',
+                    )),
+                14:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=14,
+                    link=(
+                        'back_base',
+                        'front_left_thai',
+                    )),
+                15:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=15,
+                    link=(
+                        'front_left_thai',
+                        'front_left_knee',
+                    )),
+                16:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=16,
+                    link=(
+                        'front_left_knee',
+                        'front_left_paw',
+                    )),
+                17:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=17,
+                    link=(
+                        'back_base',
+                        'front_right_thai',
+                    )),
+                18:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=18,
+                    link=(
+                        'front_right_thai',
+                        'front_right_knee',
+                    )),
+                19:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=19,
+                    link=(
+                        'front_right_knee',
+                        'front_right_paw',
+                    )),
+                2:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=2,
+                    link=(
+                        'upper_jaw',
+                        'mouth_end_right',
+                    )),
+                20:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=20,
+                    link=(
+                        'back_middle',
+                        'back_left_thai',
+                    )),
+                21:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=21,
+                    link=(
+                        'back_left_thai',
+                        'back_left_knee',
+                    )),
+                22:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=22,
+                    link=(
+                        'back_left_knee',
+                        'back_left_paw',
+                    )),
+                23:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=23,
+                    link=(
+                        'back_middle',
+                        'back_right_thai',
+                    )),
+                24:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=24,
+                    link=(
+                        'back_right_thai',
+                        'back_right_knee',
+                    )),
+                25:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=25,
+                    link=(
+                        'back_right_knee',
+                        'back_right_paw',
+                    )),
+                3:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=3,
+                    link=(
+                        'upper_jaw',
+                        'mouth_end_left',
+                    )),
+                4:
+                dict(color=[
+                    0,
+                    255,
+                    0,
+                ], id=4, link=(
+                    'nose',
+                    'right_eye',
+                )),
+                5:
+                dict(color=[
+                    0,
+                    255,
+                    0,
+                ], id=5, link=(
+                    'nose',
+                    'left_eye',
+                )),
+                6:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=6,
+                    link=(
+                        'right_eye',
+                        'right_earbase',
+                    )),
+                7:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=7,
+                    link=(
+                        'right_earbase',
+                        'right_earend',
+                    )),
+                8:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=8,
+                    link=(
+                        'left_eye',
+                        'left_earbase',
+                    )),
+                9:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=9,
+                    link=(
+                        'left_earbase',
+                        'left_earend',
+                    ))
+            })),
+        pipeline=[
+            dict(type='LoadImage'),
+            dict(type='GetBBoxCenterScale'),
+            dict(direction='horizontal', type='RandomFlip'),
+            dict(type='RandomHalfBody'),
+            dict(
+                rotate_factor=45,
+                scale_factor=[
+                    0.8,
+                    1.2,
+                ],
+                type='RandomBBoxTransform'),
+            dict(input_size=(
+                256,
+                256,
+            ), type='TopdownAffine'),
+            dict(
+                encoder=dict(
+                    input_size=(
+                        256,
+                        256,
+                    ),
+                    normalize=False,
+                    sigma=(
+                        5.66,
+                        5.66,
+                    ),
+                    simcc_split_ratio=2.0,
+                    type='SimCCLabel',
+                    use_dark=False),
+                type='GenerateTarget'),
+            dict(type='PackPoseInputs'),
+        ],
+        type='CocoDataset'),
+    num_workers=10,
+    persistent_workers=True,
+    sampler=dict(_scope_='mmpose', shuffle=True, type='DefaultSampler'))
+train_pipeline = [
+    dict(type='LoadImage'),
+    dict(type='GetBBoxCenterScale'),
+    dict(direction='horizontal', type='RandomFlip'),
+    dict(type='RandomHalfBody'),
+    dict(
+        rotate_factor=45,
+        scale_factor=[
+            0.8,
+            1.2,
+        ],
+        type='RandomBBoxTransform'),
+    dict(input_size=(
+        256,
+        256,
+    ), type='TopdownAffine'),
+    dict(
+        encoder=dict(
+            input_size=(
+                256,
+                256,
+            ),
+            normalize=False,
+            sigma=(
+                5.66,
+                5.66,
+            ),
+            simcc_split_ratio=2.0,
+            type='SimCCLabel',
+            use_dark=False),
+        type='GenerateTarget'),
+    dict(type='PackPoseInputs'),
+]
+train_pipeline_stage2 = [
+    dict(
+        _scope_='mmpose', backend_args=dict(backend='local'),
+        type='LoadImage'),
+    dict(_scope_='mmpose', type='GetBBoxCenterScale'),
+    dict(_scope_='mmpose', direction='horizontal', type='RandomFlip'),
+    dict(_scope_='mmpose', type='RandomHalfBody'),
+    dict(
+        _scope_='mmpose',
+        rotate_factor=60,
+        scale_factor=[
+            0.75,
+            1.25,
+        ],
+        shift_factor=0.0,
+        type='RandomBBoxTransform'),
+    dict(_scope_='mmpose', input_size=(
+        256,
+        256,
+    ), type='TopdownAffine'),
+    dict(_scope_='mmpose', type='mmdet.YOLOXHSVRandomAug'),
+    dict(
+        _scope_='mmpose',
+        transforms=[
+            dict(p=0.1, type='Blur'),
+            dict(p=0.1, type='MedianBlur'),
+            dict(
+                max_height=0.4,
+                max_holes=1,
+                max_width=0.4,
+                min_height=0.2,
+                min_holes=1,
+                min_width=0.2,
+                p=0.5,
+                type='CoarseDropout'),
+        ],
+        type='Albumentation'),
+    dict(
+        _scope_='mmpose',
+        encoder=dict(
+            input_size=(
+                256,
+                256,
+            ),
+            normalize=False,
+            sigma=(
+                5.66,
+                5.66,
+            ),
+            simcc_split_ratio=2.0,
+            type='SimCCLabel',
+            use_dark=False),
+        type='GenerateTarget'),
+    dict(_scope_='mmpose', type='PackPoseInputs'),
+]
+val_cfg = dict()
+val_dataloader = dict(
+    batch_size=16,
+    dataset=dict(
+        _scope_='mmpose',
+        ann_file='D:/maomi/guge/data/annotations/cat_keypoints_val.json',
+        data_mode='topdown',
+        data_prefix=dict(img='val/images/'),
+        data_root='data/splits',
+        metainfo=dict(
+            dataset_name='cat_pose_27',
+            joint_weights=[
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+            ],
+            keypoint_info=dict({
+                0:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=0, name='nose', type=''),
+                1:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=1, name='upper_jaw', type=''),
+                10:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=10, name='left_earend', type=''),
+                11:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=11, name='back_base', type=''),
+                12:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=12, name='back_middle', type=''),
+                13:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=13, name='tail_base', type=''),
+                14:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=14, name='tail_end', type=''),
+                15:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=15,
+                    name='front_left_thai',
+                    type=''),
+                16:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=16,
+                    name='front_left_knee',
+                    type=''),
+                17:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=17,
+                    name='front_left_paw',
+                    type=''),
+                18:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=18,
+                    name='front_right_thai',
+                    type=''),
+                19:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=19,
+                    name='front_right_knee',
+                    type=''),
+                2:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=2, name='lower_jaw', type=''),
+                20:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=20,
+                    name='front_right_paw',
+                    type=''),
+                21:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=21,
+                    name='back_left_paw',
+                    type=''),
+                22:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=22,
+                    name='back_left_thai',
+                    type=''),
+                23:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=23,
+                    name='back_left_knee',
+                    type=''),
+                24:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=24,
+                    name='back_right_thai',
+                    type=''),
+                25:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=25,
+                    name='back_right_knee',
+                    type=''),
+                26:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=26,
+                    name='back_right_paw',
+                    type=''),
+                3:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=3,
+                    name='mouth_end_right',
+                    type=''),
+                4:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ],
+                    id=4,
+                    name='mouth_end_left',
+                    type=''),
+                5:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=5, name='right_eye', type=''),
+                6:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=6, name='right_earbase', type=''),
+                7:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=7, name='right_earend', type=''),
+                8:
+                dict(color=[
+                    255,
+                    128,
+                    0,
+                ], id=8, name='left_eye', type=''),
+                9:
+                dict(
+                    color=[
+                        255,
+                        128,
+                        0,
+                    ], id=9, name='left_earbase', type='')
+            }),
+            sigmas=[
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+                0.03,
+            ],
+            skeleton_info=dict({
+                0:
+                dict(color=[
+                    0,
+                    255,
+                    0,
+                ], id=0, link=(
+                    'nose',
+                    'upper_jaw',
+                )),
+                1:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=1,
+                    link=(
+                        'upper_jaw',
+                        'lower_jaw',
+                    )),
+                10:
+                dict(color=[
+                    0,
+                    255,
+                    0,
+                ], id=10, link=(
+                    'nose',
+                    'back_base',
+                )),
+                11:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=11,
+                    link=(
+                        'back_base',
+                        'back_middle',
+                    )),
+                12:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=12,
+                    link=(
+                        'back_middle',
+                        'tail_base',
+                    )),
+                13:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=13,
+                    link=(
+                        'tail_base',
+                        'tail_end',
+                    )),
+                14:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=14,
+                    link=(
+                        'back_base',
+                        'front_left_thai',
+                    )),
+                15:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=15,
+                    link=(
+                        'front_left_thai',
+                        'front_left_knee',
+                    )),
+                16:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=16,
+                    link=(
+                        'front_left_knee',
+                        'front_left_paw',
+                    )),
+                17:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=17,
+                    link=(
+                        'back_base',
+                        'front_right_thai',
+                    )),
+                18:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=18,
+                    link=(
+                        'front_right_thai',
+                        'front_right_knee',
+                    )),
+                19:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=19,
+                    link=(
+                        'front_right_knee',
+                        'front_right_paw',
+                    )),
+                2:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=2,
+                    link=(
+                        'upper_jaw',
+                        'mouth_end_right',
+                    )),
+                20:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=20,
+                    link=(
+                        'back_middle',
+                        'back_left_thai',
+                    )),
+                21:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=21,
+                    link=(
+                        'back_left_thai',
+                        'back_left_knee',
+                    )),
+                22:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=22,
+                    link=(
+                        'back_left_knee',
+                        'back_left_paw',
+                    )),
+                23:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=23,
+                    link=(
+                        'back_middle',
+                        'back_right_thai',
+                    )),
+                24:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=24,
+                    link=(
+                        'back_right_thai',
+                        'back_right_knee',
+                    )),
+                25:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=25,
+                    link=(
+                        'back_right_knee',
+                        'back_right_paw',
+                    )),
+                3:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=3,
+                    link=(
+                        'upper_jaw',
+                        'mouth_end_left',
+                    )),
+                4:
+                dict(color=[
+                    0,
+                    255,
+                    0,
+                ], id=4, link=(
+                    'nose',
+                    'right_eye',
+                )),
+                5:
+                dict(color=[
+                    0,
+                    255,
+                    0,
+                ], id=5, link=(
+                    'nose',
+                    'left_eye',
+                )),
+                6:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=6,
+                    link=(
+                        'right_eye',
+                        'right_earbase',
+                    )),
+                7:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=7,
+                    link=(
+                        'right_earbase',
+                        'right_earend',
+                    )),
+                8:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=8,
+                    link=(
+                        'left_eye',
+                        'left_earbase',
+                    )),
+                9:
+                dict(
+                    color=[
+                        0,
+                        255,
+                        0,
+                    ],
+                    id=9,
+                    link=(
+                        'left_earbase',
+                        'left_earend',
+                    ))
+            })),
+        pipeline=[
+            dict(type='LoadImage'),
+            dict(type='GetBBoxCenterScale'),
+            dict(input_size=(
+                256,
+                256,
+            ), type='TopdownAffine'),
+            dict(type='PackPoseInputs'),
+        ],
+        test_mode=True,
+        type='CocoDataset'),
+    drop_last=False,
+    num_workers=10,
+    persistent_workers=True,
+    sampler=dict(
+        _scope_='mmpose', round_up=False, shuffle=False,
+        type='DefaultSampler'))
+val_evaluator = dict(
+    _scope_='mmpose',
+    ann_file='D:/maomi/guge/data/annotations/cat_keypoints_val.json',
+    type='CocoMetric')
+val_pipeline = [
+    dict(type='LoadImage'),
+    dict(type='GetBBoxCenterScale'),
+    dict(input_size=(
+        256,
+        256,
+    ), type='TopdownAffine'),
+    dict(type='PackPoseInputs'),
+]
+vis_backends = [
+    dict(_scope_='mmpose', type='LocalVisBackend'),
+]
+visualizer = dict(
+    _scope_='mmpose',
+    name='visualizer',
+    type='Visualizer',
+    vis_backends=[
+        dict(type='LocalVisBackend'),
+    ])
+work_dir = 'runs\\pose_cat27\\stage2_finetune'
+
+2026/05/06 11:14:48 - mmengine - INFO - Distributed training is not used, all SyncBatchNorm (SyncBN) layers in the model will be automatically reverted to BatchNormXd layers if they are used.
+2026/05/06 11:14:48 - mmengine - INFO - Hooks will be executed in the following order:
+before_run:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+before_train:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_train_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) DistSamplerSeedHook                
+ -------------------- 
+before_train_iter:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_train_iter:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+after_train_epoch:
+(NORMAL      ) IterTimerHook                      
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_val:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+before_val_epoch:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+before_val_iter:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_val_iter:
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) PoseVisualizationHook              
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_val_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+after_val:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+after_train:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_test:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+before_test_epoch:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+before_test_iter:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_test_iter:
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) PoseVisualizationHook              
+(NORMAL      ) BadCaseAnalysisHook                
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_test_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) BadCaseAnalysisHook                
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_test:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+after_run:
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+2026/05/06 11:14:52 - mmengine - INFO - load backbone. in model from: https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth
+Name of parameter - Initialization information
+
+backbone.stem.0.conv.weight - torch.Size([24, 3, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stem.0.bn.weight - torch.Size([24]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stem.0.bn.bias - torch.Size([24]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stem.1.conv.weight - torch.Size([24, 24, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stem.1.bn.weight - torch.Size([24]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stem.1.bn.bias - torch.Size([24]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stem.2.conv.weight - torch.Size([48, 24, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stem.2.bn.weight - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stem.2.bn.bias - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.0.conv.weight - torch.Size([96, 48, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.0.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.0.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.main_conv.conv.weight - torch.Size([48, 96, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.main_conv.bn.weight - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.main_conv.bn.bias - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.short_conv.conv.weight - torch.Size([48, 96, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.short_conv.bn.weight - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.short_conv.bn.bias - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.final_conv.conv.weight - torch.Size([96, 96, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.final_conv.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.final_conv.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.0.conv1.conv.weight - torch.Size([48, 48, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.0.conv1.bn.weight - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.0.conv1.bn.bias - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.0.conv2.depthwise_conv.conv.weight - torch.Size([48, 1, 5, 5]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.0.conv2.depthwise_conv.bn.weight - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.0.conv2.depthwise_conv.bn.bias - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.0.conv2.pointwise_conv.conv.weight - torch.Size([48, 48, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.0.conv2.pointwise_conv.bn.weight - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.0.conv2.pointwise_conv.bn.bias - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.1.conv1.conv.weight - torch.Size([48, 48, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.1.conv1.bn.weight - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.1.conv1.bn.bias - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.1.conv2.depthwise_conv.conv.weight - torch.Size([48, 1, 5, 5]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.1.conv2.depthwise_conv.bn.weight - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.1.conv2.depthwise_conv.bn.bias - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.1.conv2.pointwise_conv.conv.weight - torch.Size([48, 48, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.1.conv2.pointwise_conv.bn.weight - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.blocks.1.conv2.pointwise_conv.bn.bias - torch.Size([48]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.attention.fc.weight - torch.Size([96, 96, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage1.1.attention.fc.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.0.conv.weight - torch.Size([192, 96, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.0.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.0.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.main_conv.conv.weight - torch.Size([96, 192, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.main_conv.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.main_conv.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.short_conv.conv.weight - torch.Size([96, 192, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.short_conv.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.short_conv.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.final_conv.conv.weight - torch.Size([192, 192, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.final_conv.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.final_conv.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.0.conv1.conv.weight - torch.Size([96, 96, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.0.conv1.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.0.conv1.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.0.conv2.depthwise_conv.conv.weight - torch.Size([96, 1, 5, 5]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.0.conv2.depthwise_conv.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.0.conv2.depthwise_conv.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.0.conv2.pointwise_conv.conv.weight - torch.Size([96, 96, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.0.conv2.pointwise_conv.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.0.conv2.pointwise_conv.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.1.conv1.conv.weight - torch.Size([96, 96, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.1.conv1.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.1.conv1.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.1.conv2.depthwise_conv.conv.weight - torch.Size([96, 1, 5, 5]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.1.conv2.depthwise_conv.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.1.conv2.depthwise_conv.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.1.conv2.pointwise_conv.conv.weight - torch.Size([96, 96, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.1.conv2.pointwise_conv.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.1.conv2.pointwise_conv.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.2.conv1.conv.weight - torch.Size([96, 96, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.2.conv1.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.2.conv1.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.2.conv2.depthwise_conv.conv.weight - torch.Size([96, 1, 5, 5]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.2.conv2.depthwise_conv.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.2.conv2.depthwise_conv.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.2.conv2.pointwise_conv.conv.weight - torch.Size([96, 96, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.2.conv2.pointwise_conv.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.2.conv2.pointwise_conv.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.3.conv1.conv.weight - torch.Size([96, 96, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.3.conv1.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.3.conv1.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.3.conv2.depthwise_conv.conv.weight - torch.Size([96, 1, 5, 5]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.3.conv2.depthwise_conv.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.3.conv2.depthwise_conv.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.3.conv2.pointwise_conv.conv.weight - torch.Size([96, 96, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.3.conv2.pointwise_conv.bn.weight - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.blocks.3.conv2.pointwise_conv.bn.bias - torch.Size([96]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.attention.fc.weight - torch.Size([192, 192, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage2.1.attention.fc.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.0.conv.weight - torch.Size([384, 192, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.0.bn.weight - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.0.bn.bias - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.main_conv.conv.weight - torch.Size([192, 384, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.main_conv.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.main_conv.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.short_conv.conv.weight - torch.Size([192, 384, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.short_conv.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.short_conv.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.final_conv.conv.weight - torch.Size([384, 384, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.final_conv.bn.weight - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.final_conv.bn.bias - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.0.conv1.conv.weight - torch.Size([192, 192, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.0.conv1.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.0.conv1.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.0.conv2.depthwise_conv.conv.weight - torch.Size([192, 1, 5, 5]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.0.conv2.depthwise_conv.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.0.conv2.depthwise_conv.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.0.conv2.pointwise_conv.conv.weight - torch.Size([192, 192, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.0.conv2.pointwise_conv.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.0.conv2.pointwise_conv.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.1.conv1.conv.weight - torch.Size([192, 192, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.1.conv1.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.1.conv1.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.1.conv2.depthwise_conv.conv.weight - torch.Size([192, 1, 5, 5]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.1.conv2.depthwise_conv.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.1.conv2.depthwise_conv.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.1.conv2.pointwise_conv.conv.weight - torch.Size([192, 192, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.1.conv2.pointwise_conv.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.1.conv2.pointwise_conv.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.2.conv1.conv.weight - torch.Size([192, 192, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.2.conv1.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.2.conv1.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.2.conv2.depthwise_conv.conv.weight - torch.Size([192, 1, 5, 5]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.2.conv2.depthwise_conv.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.2.conv2.depthwise_conv.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.2.conv2.pointwise_conv.conv.weight - torch.Size([192, 192, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.2.conv2.pointwise_conv.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.2.conv2.pointwise_conv.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.3.conv1.conv.weight - torch.Size([192, 192, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.3.conv1.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.3.conv1.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.3.conv2.depthwise_conv.conv.weight - torch.Size([192, 1, 5, 5]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.3.conv2.depthwise_conv.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.3.conv2.depthwise_conv.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.3.conv2.pointwise_conv.conv.weight - torch.Size([192, 192, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.3.conv2.pointwise_conv.bn.weight - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.blocks.3.conv2.pointwise_conv.bn.bias - torch.Size([192]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.attention.fc.weight - torch.Size([384, 384, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage3.1.attention.fc.bias - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.0.conv.weight - torch.Size([768, 384, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.0.bn.weight - torch.Size([768]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.0.bn.bias - torch.Size([768]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.1.conv1.conv.weight - torch.Size([384, 768, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.1.conv1.bn.weight - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.1.conv1.bn.bias - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.1.conv2.conv.weight - torch.Size([768, 1536, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.1.conv2.bn.weight - torch.Size([768]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.1.conv2.bn.bias - torch.Size([768]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.main_conv.conv.weight - torch.Size([384, 768, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.main_conv.bn.weight - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.main_conv.bn.bias - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.short_conv.conv.weight - torch.Size([384, 768, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.short_conv.bn.weight - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.short_conv.bn.bias - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.final_conv.conv.weight - torch.Size([768, 768, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.final_conv.bn.weight - torch.Size([768]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.final_conv.bn.bias - torch.Size([768]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.0.conv1.conv.weight - torch.Size([384, 384, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.0.conv1.bn.weight - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.0.conv1.bn.bias - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.0.conv2.depthwise_conv.conv.weight - torch.Size([384, 1, 5, 5]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.0.conv2.depthwise_conv.bn.weight - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.0.conv2.depthwise_conv.bn.bias - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.0.conv2.pointwise_conv.conv.weight - torch.Size([384, 384, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.0.conv2.pointwise_conv.bn.weight - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.0.conv2.pointwise_conv.bn.bias - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.1.conv1.conv.weight - torch.Size([384, 384, 3, 3]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.1.conv1.bn.weight - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.1.conv1.bn.bias - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.1.conv2.depthwise_conv.conv.weight - torch.Size([384, 1, 5, 5]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.1.conv2.depthwise_conv.bn.weight - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.1.conv2.depthwise_conv.bn.bias - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.1.conv2.pointwise_conv.conv.weight - torch.Size([384, 384, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.1.conv2.pointwise_conv.bn.weight - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.blocks.1.conv2.pointwise_conv.bn.bias - torch.Size([384]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.attention.fc.weight - torch.Size([768, 768, 1, 1]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+backbone.stage4.2.attention.fc.bias - torch.Size([768]): 
+PretrainedInit: load from https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-m_udp-aic-coco_210e-256x192-f2f7d6f6_20230130.pth 
+
+head.final_layer.weight - torch.Size([27, 768, 7, 7]): 
+NormalInit: mean=0, std=0.001, bias=0 
+
+head.final_layer.bias - torch.Size([27]): 
+NormalInit: mean=0, std=0.001, bias=0 
+
+head.mlp.0.g - torch.Size([1]): 
+The value is the same before and after calling `init_weights` of TopdownPoseEstimator  
+
+head.mlp.1.weight - torch.Size([256, 64]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+head.gau.gamma - torch.Size([2, 128]): 
+The value is the same before and after calling `init_weights` of TopdownPoseEstimator  
+
+head.gau.beta - torch.Size([2, 128]): 
+The value is the same before and after calling `init_weights` of TopdownPoseEstimator  
+
+head.gau.o.weight - torch.Size([256, 512]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+head.gau.uv.weight - torch.Size([1152, 256]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+head.gau.ln.g - torch.Size([1]): 
+The value is the same before and after calling `init_weights` of TopdownPoseEstimator  
+
+head.gau.res_scale.scale - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of TopdownPoseEstimator  
+
+head.cls_x.weight - torch.Size([512, 256]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+head.cls_y.weight - torch.Size([512, 256]): 
+NormalInit: mean=0, std=0.01, bias=0 
+2026/05/06 11:14:52 - mmengine - INFO - Load checkpoint from runs/pose_cat27/stage1_freeze/best_coco_AP_epoch_16.pth
+2026/05/06 11:14:52 - mmengine - WARNING - "FileClient" will be deprecated in future. Please use io functions in https://mmengine.readthedocs.io/en/latest/api/fileio.html#file-io
+2026/05/06 11:14:52 - mmengine - INFO - Checkpoints will be saved to D:\maomi\guge\runs\pose_cat27\stage2_finetune.

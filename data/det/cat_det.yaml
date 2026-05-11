@@ -1,0 +1,6 @@
+path: D:/maomi/guge/data/det
+train: images/train
+val: images/val
+
+names:
+  0: cat

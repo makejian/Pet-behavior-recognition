@@ -1,0 +1,155 @@
+# 兼容你要求的新字段（顶层）
+input_video: "input/cat.mp4"
+output_video: "output/cat_behavior_pose.mp4"
+output_json: "output/cat_behavior_pose.json"
+detector_model_path: "runs/detect/train/weights/best.pt"
+detector_conf: 0.3
+pose_config: "runs/pose_cat27/stage2_finetune/cat_pose_stage2.py"
+pose_checkpoint: "runs/pose_cat27/stage2_finetune"
+
+# 17点预训练演示模式专用（与 --mode pretrained_demo 对齐）
+pretrained_demo:
+  pose_config: "pretrained/rtmpose/rtmpose-m_8xb64-210e_ap10k-256x256.py"
+  pose_checkpoint: "pretrained/rtmpose/rtmpose-m_simcc-ap10k_pt-aic-coco_210e-256x256-7a041aa1_20230206.pth"
+device: "cuda:0"
+behavior_window_size: 10
+
+# 与现有项目保持兼容（嵌套结构）
+io:
+  input_video: "input/cat.mp4"
+  output_video: "output/cat_behavior_pose.mp4"
+  output_json: "output/cat_behavior_pose.json"
+
+pipeline:
+  draw_confidence: true
+  draw_bbox: true
+  draw_bbox_score: true
+  draw_track_id: true
+  draw_behavior: true
+  save_json: true
+  track_iou_threshold: 0.3
+  tracker_max_missed: 30
+  tracker_advanced_mode: "bytetrack"
+  track_high_thresh: 0.5
+  track_low_thresh: 0.1
+  new_track_thresh: 0.65
+  track_dedup_iou: 0.75
+  keypoint_conf_threshold: 0.45
+  detector_score_threshold: 0.3
+  max_detections: 10
+  behavior_window_size: 16
+  pose_bbox_expand_ratio: 1.15
+  behavior_debounce_frames: 5
+  behavior_min_confidence: 0.55
+  behavior_vote_window: 8
+
+video:
+  output_fps: null
+  point_radius: 4
+  line_thickness: 2
+
+models:
+  detector_type: "ultralytics"   # stub | ultralytics
+  detector_weights: "runs/detect/train/weights/best.pt"
+  pose_type: "mmpose"            # stub | mmpose
+  pose_weights: "runs/pose_cat27/stage2_finetune/best_coco_AP_epoch_100.pth"
+  pose_config: "runs/pose_cat27/stage2_finetune/cat_pose_stage2.py"
+  device: "cuda:0"                  # cpu | cuda:0
+
+smoothing:
+  one_euro:
+    min_cutoff: 1.2
+    beta: 0.02
+    d_cutoff: 1.0
+  max_interp_gap: 5
+  max_keypoint_jump_ratio: 0.20
+  bone_constraint:
+    enabled: true
+    tolerance_ratio: 0.25
+
+# 兼容你要求字段命名
+keypoint_names:
+  - nose
+  - upper_jaw
+  - lower_jaw
+  - mouth_end_right
+  - mouth_end_left
+  - right_eye
+  - right_earbase
+  - right_earend
+  - left_eye
+  - left_earbase
+  - left_earend
+  - back_base
+  - back_middle
+  - tail_base
+  - tail_end
+  - front_left_thai
+  - front_left_knee
+  - front_left_paw
+  - front_right_thai
+  - front_right_knee
+  - front_right_paw
+  - back_left_paw
+  - back_left_thai
+  - back_left_knee
+  - back_right_thai
+  - back_right_knee
+  - back_right_paw
+
+skeleton:
+  keypoints:
+    - nose
+    - upper_jaw
+    - lower_jaw
+    - mouth_end_right
+    - mouth_end_left
+    - right_eye
+    - right_earbase
+    - right_earend
+    - left_eye
+    - left_earbase
+    - left_earend
+    - back_base
+    - back_middle
+    - tail_base
+    - tail_end
+    - front_left_thai
+    - front_left_knee
+    - front_left_paw
+    - front_right_thai
+    - front_right_knee
+    - front_right_paw
+    - back_left_paw
+    - back_left_thai
+    - back_left_knee
+    - back_right_thai
+    - back_right_knee
+    - back_right_paw
+  edges:
+    - [0, 1]
+    - [1, 2]
+    - [1, 3]
+    - [1, 4]
+    - [0, 5]
+    - [0, 8]
+    - [5, 6]
+    - [6, 7]
+    - [8, 9]
+    - [9, 10]
+    - [0, 11]
+    - [11, 12]
+    - [12, 13]
+    - [13, 14]
+    - [11, 15]
+    - [15, 16]
+    - [16, 17]
+    - [11, 18]
+    - [18, 19]
+    - [19, 20]
+    - [12, 22]
+    - [22, 23]
+    - [23, 21]
+    - [12, 24]
+    - [24, 25]
+    - [25, 26]
